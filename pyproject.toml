@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pulsegrid-vtf"
+version = "0.1.0"
+description = "PulseGrid Visual Task Factory for deterministic multi-series sensor telemetry VLM evaluation."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "pydantic>=2.7,<3.0",
+    "numpy>=1.26",
+    "matplotlib>=3.9",
+    "pillow>=10.4",
+    "typer>=0.12",
+    "scipy>=1.13",
+    "statsmodels>=0.14",
+    "litellm>=1.50",
+    "tenacity>=9.0",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=5.0",
+    "hypothesis>=6.112",
+    "mutmut>=2.5",
+]
+
+[project.scripts]
+vtf = "pulsegrid.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pulsegrid"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers"
+
+[tool.mutmut]
+paths_to_mutate = "src/pulsegrid/core/"
+tests_dir = "tests/"
+runner = "python -m pytest -x -q"

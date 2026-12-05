@@ -1,0 +1,6 @@
+{
+  "name": "PulseGrid VTF",
+  "description": "Deterministic Visual Task Factory for multi-series clinical and industrial sensor telemetry evaluation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
