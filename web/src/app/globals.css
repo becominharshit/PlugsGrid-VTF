@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --pg-canvas: #F8FAFC;
+  --pg-surface: #FFFFFF;
+  --pg-ink: #0F172A;
+  --pg-muted: #475569;
+  --pg-border: #E2E8F0;
+  --pg-telemetry: #0284C7;
+  --pg-crimson: #DC2626;
+  --pg-nominal: #16A34A;
+  --pg-amber: #D97706;
+}
+
+@layer base {
+  html {
+    background-color: var(--pg-canvas);
+    color: var(--pg-ink);
+  }
+
+  body {
+    background-color: var(--pg-canvas);
+    color: var(--pg-ink);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
