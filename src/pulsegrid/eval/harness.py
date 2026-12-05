@@ -4,12 +4,14 @@ import base64
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import random
 import re
 import time
 
 from tenacity import (
+    RetryCallState,
     retry,
     retry_if_exception,
     stop_after_attempt,
@@ -30,14 +32,34 @@ DEFAULT_SYSTEM_PROMPT: str = (
 
 PROVIDER_MIN_DELAY_SECONDS: dict[str, float] = {
     "gemini": 4.5,
-    "groq": 2.5,
+    "groq": 14.8,
     "openrouter": 3.5,
     "ollama": 0.0,
     "mock": 0.0,
 }
 
 DEFAULT_REMOTE_DELAY_SECONDS: float = 1.5
+DEFAULT_REQUEST_TIMEOUT_SECONDS: float = 60.0
+DEFAULT_MAX_TOKENS: int = 256
+GEMINI_THINKING_MAX_TOKENS: int = 2048
 _PROVIDER_LAST_CALL_MONOTONIC: dict[str, float] = {}
+
+_NON_RETRYABLE_ERROR_TOKENS: tuple[str, ...] = (
+    "unsupportedparams",
+    "badrequest",
+    "authentication",
+    "permissiondenied",
+    "notfound",
+    "unprocessableentity",
+    "invalidrequest",
+)
+
+_DAILY_QUOTA_TOKENS: tuple[str, ...] = (
+    "perday",
+    "per_day",
+    "daily",
+    "limit: 0",
+)
 
 _MOCK_SENSORS: tuple[str, ...] = (
     "Sensor-A",
@@ -114,16 +136,37 @@ def _pace_provider_call(model_id: str) -> None:
 def _is_retryable_vlm_error(exc: BaseException) -> bool:
     """Return True when an exception indicates HTTP 429 rate limiting or transient failure."""
     exc_name = type(exc).__name__.lower()
+    if any(token in exc_name for token in _NON_RETRYABLE_ERROR_TOKENS):
+        return False
+    message = str(exc).lower()
+    if any(token in message for token in _DAILY_QUOTA_TOKENS):
+        return False
     if any(
         token in exc_name
-        for token in ("ratelimit", "timeout", "serviceunavailable", "apiconnection")
+        for token in (
+            "ratelimit",
+            "timeout",
+            "serviceunavailable",
+            "apiconnection",
+            "internalservererror",
+        )
     ):
         return True
     status_code = getattr(exc, "status_code", None)
     if status_code in (408, 429, 500, 502, 503, 504):
         return True
-    message = str(exc).lower()
     return any(token in message for token in _RETRYABLE_TOKENS)
+
+
+def _log_retry_attempt(retry_state: RetryCallState) -> None:
+    """Emit a flushed progress line before Tenacity sleeps for a retry."""
+    exc = retry_state.outcome.exception() if retry_state.outcome else None
+    sleep_sec = retry_state.next_action.sleep if retry_state.next_action else 0.0
+    exc_label = type(exc).__name__ if exc is not None else "Error"
+    print(
+        f"  [retry {retry_state.attempt_number}] {exc_label} — sleeping {sleep_sec:.1f}s...",
+        flush=True,
+    )
 
 
 def _mock_accuracy_profile(
@@ -242,6 +285,8 @@ def _extract_completion_text(response: object) -> str:
     if message is None:
         return ""
     content = getattr(message, "content", "")
+    if content is None:
+        return ""
     if isinstance(content, str):
         return content
     if isinstance(content, list):
@@ -281,8 +326,9 @@ def _build_litellm_messages(
 
 @retry(
     retry=retry_if_exception(_is_retryable_vlm_error),
-    wait=wait_exponential(multiplier=2.0, min=2.0, max=60.0),
-    stop=stop_after_attempt(5),
+    wait=wait_exponential(multiplier=2.0, min=4.0, max=60.0),
+    stop=stop_after_attempt(6),
+    before_sleep=_log_retry_attempt,
     reraise=True,
 )
 def _invoke_litellm_with_retry(
@@ -290,18 +336,30 @@ def _invoke_litellm_with_retry(
     messages: list[dict[str, object]],
     temperature: float,
 ) -> tuple[str, float]:
-    """Call litellm.completion with free-tier pacing and exponential backoff on 429s."""
+    """Call litellm.completion with free-tier pacing, timeout, and exponential backoff."""
+    os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
     import litellm
 
+    litellm.drop_params = True
     _pace_provider_call(model_id)
     start = time.perf_counter()
-    response = litellm.completion(
-        model=model_id,
-        messages=messages,
-        temperature=float(temperature),
-        response_format={"type": "json_object"},
-        max_tokens=256,
+    provider = _get_provider_name(model_id)
+    max_tokens = (
+        GEMINI_THINKING_MAX_TOKENS if provider == "gemini" else DEFAULT_MAX_TOKENS
     )
+    completion_kwargs: dict[str, object] = {
+        "model": model_id,
+        "messages": messages,
+        "temperature": float(temperature),
+        "response_format": {"type": "json_object"},
+        "max_tokens": max_tokens,
+        "timeout": DEFAULT_REQUEST_TIMEOUT_SECONDS,
+        "drop_params": True,
+    }
+    if provider == "gemini":
+        completion_kwargs["reasoning_effort"] = "low"
+
+    response = litellm.completion(**completion_kwargs)
     latency_ms = round((time.perf_counter() - start) * 1000.0, 2)
     return (_extract_completion_text(response), latency_ms)
 
@@ -412,8 +470,12 @@ def run_evaluation(
 
     for model_id in model_ids:
         graded_rows: list[dict[str, object]] = []
+        total_steps = repeats * len(manifest_pairs)
+        step_idx = 0
+        is_remote = not model_id.startswith("mock/")
         for repeat_idx in range(repeats):
             for entry, task in manifest_pairs:
+                step_idx += 1
                 ws = task.world_state
                 image_relpath = str(entry["image_relpath"])
                 image_path = root_dataset / image_relpath
@@ -461,6 +523,13 @@ def run_evaluation(
                     cache_hit = False
 
                 grade = grade_response(task, raw_response)
+                if is_remote and (not cache_hit or step_idx % 20 == 0 or step_idx == total_steps):
+                    tag = "cache" if cache_hit else f"{latency_ms / 1000.0:.2f}s"
+                    status = "OK" if grade.is_correct else grade.failure_category.value
+                    print(
+                        f"[{step_idx}/{total_steps}] {model_id} {ws.task_id}: {status} ({tag})",
+                        flush=True,
+                    )
                 graded_rows.append(
                     {
                         "task_id": ws.task_id,

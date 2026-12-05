@@ -83,8 +83,10 @@ def run_blind_audit(
 
     total_correct = 0
     parse_error_count = 0
+    total_selected = len(selected_pairs)
+    is_remote = not model_id.startswith("mock/")
 
-    for entry, task in selected_pairs:
+    for idx, (entry, task) in enumerate(selected_pairs, start=1):
         ws = task.world_state
         prompt_hash = build_prompt_hash(DEFAULT_SYSTEM_PROMPT, task.question)
 
@@ -128,6 +130,13 @@ def run_blind_audit(
             cache_hit = False
 
         grade = grade_response(task, raw_response)
+        if is_remote and (not cache_hit or idx % 10 == 0 or idx == total_selected):
+            tag = "cache" if cache_hit else f"{latency_ms / 1000.0:.2f}s"
+            status = "OK" if grade.is_correct else grade.failure_category.value
+            print(
+                f"[blind {idx}/{total_selected}] {model_id} {ws.task_id}: {status} ({tag})",
+                flush=True,
+            )
         failure_taxonomy[grade.failure_category.value] = (
             failure_taxonomy.get(grade.failure_category.value, 0) + 1
         )
