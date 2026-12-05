@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from pulsegrid.core.generator import build_task_record
-from pulsegrid.core.grader import grade_response
+from pulsegrid.core.grader import _normalize_answer, grade_response
 from pulsegrid.core.schemas import (
     FailureCategory,
     SeriesSpec,
@@ -383,8 +383,7 @@ def test_grader_parsing_formats_and_errors() -> None:
     )
     assert res_bool.is_correct is False
     assert res_bool.parsed_answer is None
-    assert res_bool.failure_category is FailureCategory.FORMAT_PARSE_ERROR
-    assert "Boolean" in res_bool.diagnostic_note
+    assert res_bool.failure_category == FailureCategory.FORMAT_PARSE_ERROR
 
     bad_payloads: list[object] = [
         "",
@@ -399,6 +398,41 @@ def test_grader_parsing_formats_and_errors() -> None:
         assert res_bad.is_correct is False
         assert res_bad.parsed_answer is None
         assert res_bad.failure_category is FailureCategory.FORMAT_PARSE_ERROR
+
+
+def test_normalize_answer_rejects_boolean_for_int_task() -> None:
+    """Direct unit test for _normalize_answer boolean guard on integer tasks."""
+    ws = _make_world_state(
+        task_id="norm_bool_01",
+        task_type="curve_crossings",
+        time_labels=["00:00", "01:00", "02:00"],
+        series=[
+            SeriesSpec(
+                name="Sensor-A",
+                values=[10.0, 40.0, 20.0],
+                color_hex="#1a73e8",
+                linestyle="-",
+                marker="o",
+                semantic_label="Thermal-Core",
+            ),
+            SeriesSpec(
+                name="Sensor-B",
+                values=[30.0, 20.0, 35.0],
+                color_hex="#e37400",
+                linestyle="--",
+                marker="s",
+                semantic_label="Pressure-Line",
+            ),
+        ],
+    )
+    task = build_task_record(ws)
+    assert task.ground_truth.answer_type == "int"
+
+    for bool_val in (True, False):
+        normalized, err = _normalize_answer(bool_val, task)
+        assert normalized is None
+        assert err is not None
+        assert "Boolean" in err
 
 
 def test_grader_integer_failure_taxonomy_boundaries() -> None:
