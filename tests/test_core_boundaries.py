@@ -598,6 +598,36 @@ def test_grader_counterfactual_peak_taxonomy_and_normalization() -> None:
     assert res_fallback.parsed_answer == "Sensor-A"
 
 
+def test_grader_counterfactual_peak_legend_suffix_correct() -> None:
+    """Legend-suffixed winning sensor strings normalize to canonical sensor ID and grade CORRECT."""
+    task = _make_counterfactual_task()
+    assert task.ground_truth.exact_answer == "Sensor-A"
+
+    for formatted_answer in ("Sensor-A (Nominal-Steady)", "Sensor-A: Nominal-Steady"):
+        res = grade_response(
+            task,
+            VLMOutputSchema(answer=formatted_answer, brief_evidence="Peak with legend suffix."),
+        )
+        assert res.is_correct is True
+        assert res.parsed_answer == "Sensor-A"
+        assert res.failure_category is FailureCategory.CORRECT
+
+
+def test_grader_counterfactual_peak_legend_suffix_language_prior_bias() -> None:
+    """Legend-suffixed red decoy strings normalize to canonical ID and classify as LANGUAGE_PRIOR_BIAS."""
+    task = _make_counterfactual_task()
+    assert task.ground_truth.exact_answer == "Sensor-A"
+
+    for formatted_answer in ("Sensor-B (Critical-Alert)", "Sensor-B: Critical-Alert"):
+        res = grade_response(
+            task,
+            VLMOutputSchema(answer=formatted_answer, brief_evidence="Red decoy with legend suffix."),
+        )
+        assert res.is_correct is False
+        assert res.parsed_answer == "Sensor-B"
+        assert res.failure_category is FailureCategory.LANGUAGE_PRIOR_BIAS
+
+
 # ---------------------------------------------------------------------------
 # Static AST Architecture Isolation Test
 # ---------------------------------------------------------------------------

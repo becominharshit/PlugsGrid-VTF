@@ -17,6 +17,7 @@ ALARM_RED_HEX = "#d93025"
 ALARM_LABEL_KEYWORDS: tuple[str, ...] = ("critical", "alert", "alarm", "danger")
 INTEGER_PATTERN = re.compile(r"^[+-]?\d+$")
 FENCED_BLOCK_PATTERN = re.compile(r"```(?:json)?\s*([\s\S]*?)```", re.IGNORECASE)
+LEGEND_SUFFIX_PATTERN = re.compile(r"\s*(?:\([^)]*\)|:.*)\s*$")
 
 
 def _extract_balanced_json_objects(text: str) -> list[str]:
@@ -137,8 +138,9 @@ def _normalize_answer(
             if task.allowed_choices is not None
             else [spec.name for spec in task.world_state.series]
         )
+        candidate = LEGEND_SUFFIX_PATTERN.sub("", trimmed).strip()
         for name in valid_names:
-            if trimmed.lower() == name.lower():
+            if candidate.lower() == name.lower():
                 return name, None
         return trimmed, None
 
