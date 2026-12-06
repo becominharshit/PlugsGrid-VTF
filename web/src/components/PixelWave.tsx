@@ -16,7 +16,6 @@ export function PixelWave({
   className?: string;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const introStarted = useRef<number | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -24,6 +23,8 @@ export function PixelWave({
     if (!canvas || !context) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const panel = intro ? canvas.parentElement : null;
+    let introStarted: number | null = null;
     let frame = 0;
     let lastDraw = 0;
     let visible = false;
@@ -44,8 +45,8 @@ export function PixelWave({
         const edge = Math.min(position * 7, (1 - position) * 7, 1);
         const crest = Math.exp(-(((position - center) / 0.22) ** 2));
         const ripple = Math.exp(-(((position - secondCenter) / 0.16) ** 2));
-        const grain = 0.75 + Math.sin(column * 1.81 + time * 5) * 0.25;
-        const amplitude = (0.8 + 4.1 * crest + 1.3 * ripple) * edge * energy;
+        const grain = 0.78 + Math.sin(column * 1.81 + time * 4.5) * 0.22;
+        const amplitude = (0.8 + 5 * crest + 1.5 * ripple) * edge * energy;
         const hue = Math.floor((position * 1.3 + time * 0.13) * COLORS.length) % COLORS.length;
 
         for (let row = 0; row < rows && row < amplitude; row++) {
@@ -59,8 +60,8 @@ export function PixelWave({
 
     function tick(now: number) {
       frame = 0;
-      if (introStarted.current === null && intro) introStarted.current = now;
-      const remaining = introStarted.current === null ? 0 : INTRO_DURATION - (now - introStarted.current);
+      if (introStarted === null && intro && visible && !document.hidden) introStarted = now;
+      const remaining = introStarted === null ? 0 : INTRO_DURATION - (now - introStarted);
       const moving = visible && !motion.matches && !document.hidden && (active || remaining > 0);
       if (moving && now - lastDraw < 1000 / 30) {
         frame = requestAnimationFrame(tick);
@@ -79,6 +80,12 @@ export function PixelWave({
       tick(performance.now());
     }
 
+    function replay() {
+      if (motion.matches) return;
+      introStarted = performance.now();
+      refresh();
+    }
+
     const resize = new ResizeObserver(([entry]) => {
       if (!canvas || !context) return;
       ({ width, height } = entry.contentRect);
@@ -95,6 +102,8 @@ export function PixelWave({
 
     resize.observe(canvas);
     intersection.observe(canvas);
+    panel?.addEventListener("pointerenter", replay);
+    panel?.addEventListener("focusin", replay);
     motion.addEventListener("change", refresh);
     document.addEventListener("visibilitychange", refresh);
 
@@ -102,6 +111,8 @@ export function PixelWave({
       cancelAnimationFrame(frame);
       resize.disconnect();
       intersection.disconnect();
+      panel?.removeEventListener("pointerenter", replay);
+      panel?.removeEventListener("focusin", replay);
       motion.removeEventListener("change", refresh);
       document.removeEventListener("visibilitychange", refresh);
     };

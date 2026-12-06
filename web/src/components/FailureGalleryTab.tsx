@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ImageOff, RotateCcw, X, ZoomIn } from "lucide-react";
 import type { FailureGalleryItem, ModelSummary } from "@/types/report";
 import {
@@ -33,7 +33,7 @@ function ChartThumbnail({
       <div className="w-full aspect-[3/2] bg-raised border-b border-line flex flex-col items-center justify-center p-4 text-center">
         <ImageOff className="w-6 h-6 text-muted mb-2" />
         <p className="text-xs font-medium text-secondary">
-          Chart PNG not synced to /public/images
+          Chart image unavailable
         </p>
         <p className="text-[11px] font-mono text-muted mt-0.5">{taskId}</p>
       </div>
@@ -50,13 +50,15 @@ function ChartThumbnail({
       <img
         src={src}
         alt={alt}
+        loading="lazy"
+        decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
         className="w-full h-full object-contain bg-surface"
       />
-      <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium text-ink bg-canvas/90 border border-line-strong rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">
+      <span aria-hidden="true" className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink bg-canvas/90 border border-line-strong rounded-md transition-colors group-hover:border-accent-strong/70 group-focus-visible:border-accent-strong">
         <ZoomIn className="w-3.5 h-3.5 text-accent" />
-        Inspect 768×512
+        Open chart
       </span>
     </button>
   );
@@ -83,16 +85,13 @@ export function FailureGalleryTab({
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>("all");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [zoomedItem, setZoomedItem] = useState<FailureGalleryItem | null>(null);
+  const chartDialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     if (!zoomedItem) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setZoomedItem(null);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    const dialog = chartDialogRef.current;
+    dialog?.showModal();
+    return () => dialog?.close();
   }, [zoomedItem]);
 
   const sortedModels = useMemo(
@@ -158,20 +157,16 @@ export function FailureGalleryTab({
       {/* Costume-Twin Consistency Callout */}
       {sortedModels.length > 0 && (
         <section
-          aria-label="Costume-Twin Consistency Callout"
+          aria-labelledby="chart-consistency"
           className="shining-border-card shining-border-subtle rounded-2xl p-5"
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1 max-w-xl">
-              <h2 className="text-sm font-semibold text-ink">
+              <h2 id="chart-consistency" className="text-sm font-semibold text-ink">
                 Consistency across chart styles
               </h2>
               <p className="text-xs text-secondary leading-relaxed">
-                Identical mathematical world states restyled between{" "}
-                <span className="font-mono text-ink">clinical_light</span>{" "}
-                and <span className="font-mono text-ink">icu_dark</span>{" "}
-                flip model answers ~30% of the time, exposing surface-style
-                fragility.
+                How often models give the same answer when identical readings are shown in light and dark charts.
               </p>
             </div>
 
@@ -274,7 +269,7 @@ export function FailureGalleryTab({
           </div>
 
           <div className="flex items-center justify-between lg:justify-end gap-4 pt-1">
-            <span className="text-xs font-mono tabular-nums text-muted whitespace-nowrap">
+            <span role="status" className="text-xs tabular-nums text-secondary">
               Showing {filteredItems.length} of {items.length} failures
             </span>
             {hasActiveFilters && (
@@ -295,10 +290,7 @@ export function FailureGalleryTab({
       {filteredItems.length === 0 ? (
         <div className="bg-surface border border-line rounded-2xl p-10 text-center">
           <p className="text-sm font-semibold text-ink">
-            No failures match the active filter combination
-          </p>
-          <p className="text-xs text-secondary mt-1">
-            Clear one or more filters to inspect curated diagnostic cases.
+            No matching charts
           </p>
           {hasActiveFilters && (
             <button
@@ -317,7 +309,7 @@ export function FailureGalleryTab({
             return (
               <article
                 key={`${item.model_id}-${item.task_id}`}
-                className="bg-surface border border-line hover:border-line-strong rounded-2xl overflow-hidden flex flex-col transition-colors"
+                className="shining-border-card shining-border-subtle rounded-2xl overflow-hidden flex flex-col"
               >
                 <ChartThumbnail
                   src={imgSrc}
@@ -356,7 +348,7 @@ export function FailureGalleryTab({
                     <div className="grid grid-cols-2 gap-3">
                       <div className="bg-success/[0.06] border border-success/25 rounded-xl px-3.5 py-2.5">
                         <p className="text-[11px] font-medium text-success">
-                          Expected Ground Truth
+                          Verified answer
                         </p>
                         <p className="mt-0.5 text-base font-bold font-mono tabular-nums text-ink">
                           {String(item.expected_answer)}
@@ -364,12 +356,12 @@ export function FailureGalleryTab({
                       </div>
                       <div className="bg-danger/[0.07] border border-danger/30 rounded-xl px-3.5 py-2.5">
                         <p className="text-[11px] font-medium text-danger">
-                          Model Predicted
+                          Model answer
                         </p>
                         <p className="mt-0.5 text-base font-bold font-mono tabular-nums text-ink">
                           {item.parsed_answer !== null
                             ? String(item.parsed_answer)
-                            : "PARSE_ERROR"}
+                            : "Unreadable answer"}
                         </p>
                       </div>
                     </div>
@@ -377,7 +369,7 @@ export function FailureGalleryTab({
                     {item.brief_evidence && (
                       <div>
                         <p className="text-[11px] font-medium text-muted">
-                          Model Brief Evidence
+                          Model explanation
                         </p>
                         <p className="mt-0.5 text-xs text-secondary leading-relaxed line-clamp-3">
                           &ldquo;{item.brief_evidence}&rdquo;
@@ -396,36 +388,30 @@ export function FailureGalleryTab({
         </div>
       )}
 
-      {/* Zoom Modal */}
-      {zoomedItem && (
-        <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Zoomed chart ${zoomedItem.task_id}`}
-          onClick={() => setZoomedItem(null)}
-        >
-          <div
-            className="bg-surface border border-line-strong rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
+      <dialog
+        ref={chartDialogRef}
+        aria-labelledby="chart-dialog-title"
+        onClose={() => setZoomedItem(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        className="fixed inset-0 m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-4xl overflow-auto rounded-2xl border border-line-strong bg-surface p-0 text-ink shadow-2xl backdrop:bg-black/85"
+      >
+        {zoomedItem && (
+          <div>
             <div className="px-5 py-3.5 border-b border-line flex items-center justify-between gap-4">
-              <div className="text-xs font-mono text-secondary truncate">
-                <span className="text-ink">{zoomedItem.task_id}</span> ·{" "}
-                {zoomedItem.model_id} · Expected{" "}
-                <strong className="text-success">
-                  {String(zoomedItem.expected_answer)}
-                </strong>{" "}
-                vs Predicted{" "}
-                <strong className="text-danger">
-                  {String(zoomedItem.parsed_answer ?? "NULL")}
-                </strong>
+              <div className="min-w-0">
+                <h2 id="chart-dialog-title" className="text-sm font-semibold">
+                  {formatTaskTypeLabel(zoomedItem.task_type)}
+                </h2>
+                <p className="mt-1 break-all font-mono text-xs text-muted">{zoomedItem.task_id}</p>
               </div>
               <button
                 type="button"
-                onClick={() => setZoomedItem(null)}
+                onClick={() => chartDialogRef.current?.close()}
                 aria-label="Close chart preview"
-                className="p-1.5 text-secondary hover:text-ink rounded-lg hover:bg-raised transition-colors"
+                autoFocus
+                className="grid size-10 shrink-0 place-items-center rounded-lg text-secondary transition-colors hover:bg-raised hover:text-ink"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -438,9 +424,13 @@ export function FailureGalleryTab({
                 className="w-full max-h-[75vh] object-contain rounded-lg border border-line"
               />
             </div>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line px-5 py-3.5 text-xs text-secondary">
+              <span>Verified answer <strong className="ml-1 text-success">{String(zoomedItem.expected_answer)}</strong></span>
+              <span>{formatShortModelId(zoomedItem.model_id)} <strong className="ml-1 text-danger">{String(zoomedItem.parsed_answer ?? "Unreadable answer")}</strong></span>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </div>
   );
 }

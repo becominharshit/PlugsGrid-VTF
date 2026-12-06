@@ -132,12 +132,10 @@ export function LiveSeedStudioTab({
       });
 
       if (!response.ok) {
-        let detail = `Backend returned HTTP ${response.status}.`;
+        let detail = `The generator returned HTTP ${response.status}. Please try again.`;
         try {
-          const errBody = (await response.json()) as { detail?: string };
-          if (errBody?.detail) {
-            detail = String(errBody.detail);
-          }
+          const errBody = (await response.json()) as { detail?: unknown };
+          if (typeof errBody?.detail === "string" && errBody.detail) detail = errBody.detail;
         } catch {
           // Ignore non-JSON error payloads
         }
@@ -149,13 +147,13 @@ export function LiveSeedStudioTab({
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") {
         setError(
-          "Request timed out after 90 seconds. The Render free-tier backend may still be waking from sleep—please retry."
+          "The generator took too long to respond. Please try again."
         );
       } else {
         setError(
-          err instanceof Error
-            ? `${err.message} (Target: ${API_BASE_URL}/api/generate)`
-            : `Unable to reach generator backend at ${API_BASE_URL}.`
+          err instanceof Error && !(err instanceof TypeError)
+            ? err.message
+            : "Couldn’t reach the generator. Please try again."
         );
       }
     } finally {
@@ -414,17 +412,16 @@ export function LiveSeedStudioTab({
               {loading ? "Generating…" : "Generate chart"}
             </button>
 
-            {loading && result && (
-              <div className="pt-1 flex flex-col items-center gap-3">
-                <PulseMatrixLoader label="Generating chart…" compact />
-              </div>
-            )}
           </form>
         </section>
 
         {/* Right: Rendered Chart, Challenge Mode & Ground-Truth Inspector */}
-        <section aria-label="Chart preview" className="min-w-0 bg-surface border border-line rounded-2xl p-4 sm:p-6">
-          {loading && !result ? (
+        <section
+          aria-label="Chart preview"
+          className="shining-border-card min-w-0 rounded-2xl p-4 sm:p-6"
+          data-active={loading}
+        >
+          {loading ? (
             <div className="min-h-[310px] sm:min-h-[420px] flex flex-col items-center justify-center gap-4 text-center">
               <PulseMatrixLoader label="Generating chart…" />
               {elapsedSec >= 4 && (
@@ -432,28 +429,28 @@ export function LiveSeedStudioTab({
               )}
             </div>
           ) : error ? (
-            <div className="bg-danger/[0.07] border border-danger/30 rounded-xl p-5 flex items-start gap-3">
+            <div role="alert" className="bg-danger/[0.07] border border-danger/30 rounded-xl p-5 flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-danger shrink-0 mt-0.5" />
               <div className="space-y-1.5">
-                <h3 className="text-sm font-semibold text-ink">
+                <h2 className="text-sm font-semibold text-ink">
                   Couldn’t generate the chart
-                </h3>
+                </h2>
                 <p className="text-xs text-[#FFB4C2] leading-relaxed">
                   {error}
                 </p>
               </div>
             </div>
           ) : !result ? (
-            <div className="min-h-[310px] sm:min-h-[420px] flex flex-col items-center justify-center text-center px-4 space-y-4">
+            <div className="studio-placeholder min-h-[280px] sm:min-h-[420px] flex flex-col items-center justify-center text-center px-4 space-y-4">
               <span className="sample-icon">
                 <Activity size={17} aria-hidden="true" />
               </span>
               <div className="space-y-1.5 max-w-md">
-                <p className="text-sm font-semibold text-ink">
+                <h2 className="text-sm font-semibold text-ink">
                   Chart preview
-                </p>
+                </h2>
                 <p className="text-xs text-secondary leading-relaxed">
-                  Choose your settings and generate a chart to start.
+                  Your generated chart and question will appear here.
                 </p>
               </div>
             </div>
@@ -478,15 +475,8 @@ export function LiveSeedStudioTab({
                     ) : (
                       <Lock className="w-4 h-4 text-accent" />
                     )}
-                    <span>
-                      {truthRevealed
-                        ? "Mathematical Ground Truth Unlocked"
-                        : "Human-vs-VLM Challenge — Ground Truth Locked"}
-                    </span>
+                    <h2>{truthRevealed ? "Solution revealed" : "Chart challenge"}</h2>
                   </div>
-                  <span className="text-[11px] font-mono text-muted">
-                    Answer type: {result.ground_truth.answer_type}
-                  </span>
                 </div>
 
                 <p className="text-sm text-ink leading-relaxed">
@@ -495,11 +485,12 @@ export function LiveSeedStudioTab({
 
                 {result.allowed_choices && result.allowed_choices.length > 0 && (
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] text-muted">Choices:</span>
+                    <span className="text-xs text-muted">Choices</span>
                     {result.allowed_choices.map((choice) => (
                       <button
                         key={choice}
                         type="button"
+                        aria-pressed={humanGuess === choice}
                         onClick={() => setHumanGuess(choice)}
                         className={`px-2.5 py-1 text-xs font-mono rounded-lg border transition-colors ${
                           humanGuess === choice
@@ -526,17 +517,17 @@ export function LiveSeedStudioTab({
                         onChange={(e) => setHumanGuess(e.target.value)}
                         placeholder={
                           result.ground_truth.answer_type === "int"
-                            ? "Enter your exact integer count..."
-                            : "Enter exact sensor name (e.g. Sensor-C)..."
+                            ? "Enter a whole number"
+                            : "Enter a sensor name"
                         }
-                        className="flex-1 bg-transparent text-sm font-mono text-ink placeholder:text-muted focus:outline-none"
+                        className="min-w-0 flex-1 bg-transparent text-sm font-mono text-ink placeholder:text-muted focus:outline-none"
                       />
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex flex-wrap items-center gap-2">
                         <button
                           type="submit"
                           className="h-9 px-4 text-xs font-semibold primary-action rounded-lg transition-all whitespace-nowrap"
                         >
-                          Check Answer
+                          Check answer
                         </button>
                         {!truthRevealed && (
                           <button
@@ -544,7 +535,7 @@ export function LiveSeedStudioTab({
                             onClick={() => setTruthRevealed(true)}
                             className="h-9 px-3.5 text-xs font-semibold text-ink bg-raised hover:bg-line border border-line-strong rounded-lg transition-colors whitespace-nowrap"
                           >
-                            Reveal Math Truth
+                            Show solution
                           </button>
                         )}
                       </div>
@@ -554,6 +545,7 @@ export function LiveSeedStudioTab({
 
                 {gradeResult && (
                   <div
+                    role="status"
                     className={`rounded-xl px-4 py-3 text-xs font-mono border ${
                       gradeResult.isCorrect
                         ? "bg-success/[0.08] border-success/35 text-success"
@@ -570,19 +562,18 @@ export function LiveSeedStudioTab({
                   <div className="pt-3 border-t border-line space-y-3">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="text-xs font-medium text-secondary">
-                        Deterministic Ground Truth
+                        Verified answer
                       </span>
                       <span className="text-xl font-bold font-mono tabular-nums text-success">
                         {String(result.ground_truth.exact_answer)}
                       </span>
                     </div>
-                    <pre className="text-[11px] font-mono text-secondary bg-canvas border border-line rounded-xl p-3.5 overflow-x-auto">
-                      {JSON.stringify(
-                        result.ground_truth.intermediate_steps,
-                        null,
-                        2
-                      )}
-                    </pre>
+                    <details className="text-xs text-secondary">
+                      <summary className="w-fit cursor-pointer rounded hover:text-ink">Calculation details</summary>
+                      <pre className="mt-2 text-[11px] font-mono bg-canvas border border-line rounded-xl p-3.5 overflow-x-auto">
+                        {JSON.stringify(result.ground_truth.intermediate_steps, null, 2)}
+                      </pre>
+                    </details>
                   </div>
                 )}
               </div>
@@ -664,7 +655,7 @@ export function LiveSeedStudioTab({
                 <div className="bg-raised border border-line rounded-xl p-4 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-ink">
-                      Post-Render Sanity Verifier
+                      Render checks
                     </span>
                     <span
                       className={`text-xs font-mono font-bold ${
@@ -708,7 +699,7 @@ export function LiveSeedStudioTab({
                   ) : (
                     <ChevronRight className="w-4 h-4" />
                   )}
-                  {showWorldJson ? "Hide" : "Inspect"} TelemetryWorldState JSON
+                  {showWorldJson ? "Hide chart data" : "View chart data (JSON)"}
                 </button>
 
                 {showWorldJson && (

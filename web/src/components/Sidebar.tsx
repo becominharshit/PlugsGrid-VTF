@@ -71,7 +71,7 @@ export function Sidebar({
                 title={compact ? label : undefined}
                 className={`group flex min-h-10 items-center rounded-lg border text-[13px] font-medium transition-colors ${alignment} ${
                   active
-                    ? "border-line bg-raised text-ink"
+                    ? "border-accent-strong/20 bg-accent-soft text-ink"
                     : "border-transparent text-secondary hover:bg-surface hover:text-ink"
                 }`}
               >
@@ -126,34 +126,22 @@ export function Sidebar({
           collapsed ? "w-[68px]" : "w-[216px]"
         }`}
       >
-        <div className={`flex min-h-[66px] items-center border-b border-line ${collapsed ? "justify-center" : "justify-between px-4"}`}>
+        <div className={`flex min-h-[66px] items-center border-b border-line ${collapsed ? "flex-col gap-2 px-2 py-3" : "justify-between px-4"}`}>
           <Link href="/" aria-label="PulseGrid home" className="rounded-lg">
             <PulseGridLogo collapsed={collapsed} />
           </Link>
-          {!collapsed && (
-            <button
-              type="button"
-              onClick={onToggleCollapse}
-              aria-label="Collapse sidebar"
-              title="Collapse sidebar"
-              className="grid size-8 place-items-center rounded-lg text-muted transition-colors hover:bg-raised hover:text-ink"
-            >
-              <PanelLeftClose size={16} aria-hidden="true" />
-            </button>
-          )}
-        </div>
-
-        {collapsed && (
           <button
             type="button"
             onClick={onToggleCollapse}
-            aria-label="Expand sidebar"
-            title="Expand sidebar"
-            className="mx-auto mt-3 grid size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-raised hover:text-ink"
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            className="grid size-8 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-raised hover:text-ink"
           >
-            <PanelLeftOpen size={16} aria-hidden="true" />
+            {collapsed
+              ? <PanelLeftOpen size={16} aria-hidden="true" />
+              : <PanelLeftClose size={16} aria-hidden="true" />}
           </button>
-        )}
+        </div>
 
         {renderNavigation(collapsed)}
       </aside>
