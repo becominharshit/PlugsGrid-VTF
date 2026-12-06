@@ -34,10 +34,10 @@ const FAILURE_CATEGORIES = [
 ] as const;
 
 const MODEL_ACCENTS = [
-  { fill: "bg-[#FF6B00]", stroke: "#FF9500" },
-  { fill: "bg-[#FFB84D]", stroke: "#FFB84D" },
-  { fill: "bg-[#00E599]", stroke: "#00E599" },
-  { fill: "bg-[#A1A1AA]", stroke: "#A1A1AA" },
+  { fill: "bg-accent-strong", stroke: "#FF9500" },
+  { fill: "bg-accent", stroke: "#FFB84D" },
+  { fill: "bg-success", stroke: "#00E599" },
+  { fill: "bg-secondary", stroke: "#A1A1AA" },
 ];
 
 function WilsonIntervalBar({
@@ -144,17 +144,15 @@ export function OverviewTab({ report }: OverviewTabProps) {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="page-enter space-y-8">
       {/* Page Title & 1-Click RLVR Export Action */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#1F1F22]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-line">
         <div className="space-y-1.5">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-            Benchmark Overview
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
+            Benchmark Lab
           </h1>
-          <p className="text-sm text-[#A1A1AA] max-w-2xl">
-            Multi-VLM diagnostic evaluation across {report.dataset_summary.total_passed}{" "}
-            ICU vital-sign trend tasks (normalized sensor units) with deterministic
-            grading computed from source data and zero LLM-as-judge circularity.
+          <p className="text-sm text-secondary max-w-2xl">
+            Compare vision models across {report.dataset_summary.total_passed} verified chart tasks.
           </p>
         </div>
 
@@ -162,22 +160,22 @@ export function OverviewTab({ report }: OverviewTabProps) {
           <button
             type="button"
             onClick={handleExportRlvr}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#000000] bg-gradient-to-r from-[#FF6B00] via-[#FF9500] to-[#FFB84D] hover:brightness-110 rounded-xl transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB84D]"
+            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold primary-action rounded-xl transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             {exported ? (
               <>
                 <Check className="w-4 h-4" />
-                RLVR JSONL Exported
+                JSONL exported
               </>
             ) : (
               <>
                 <Download className="w-4 h-4" />
-                Export RLVR JSONL Pack
+                Export RLVR JSONL
               </>
             )}
           </button>
           {exportNote && (
-            <span className="text-[11px] font-mono text-[#00E599]">
+            <span className="text-[11px] font-mono text-success">
               {exportNote}
             </span>
           )}
@@ -187,41 +185,41 @@ export function OverviewTab({ report }: OverviewTabProps) {
       {/* KPI Bento Strip */}
       <section aria-label="Key Benchmark Indicators">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-[#09090B] border border-[#1F1F22] rounded-xl p-5">
-            <p className="text-xs font-medium text-[#71717A]">
+          <div className="bg-surface border border-line rounded-xl p-5">
+            <p className="text-xs font-medium text-muted">
               Verified Tasks
             </p>
-            <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-[#FAFAFA]">
+            <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-ink">
               {report.dataset_summary.total_passed}/
               {report.dataset_summary.total_requested}
             </p>
-            <p className="mt-1.5 text-xs text-[#A1A1AA] font-mono tabular-nums">
+            <p className="mt-1.5 text-xs text-secondary font-mono tabular-nums">
               {report.dataset_summary.total_rejected} rejected · 768×512 PNG
             </p>
           </div>
 
-          <div className="bg-[#09090B] border border-[#1F1F22] rounded-xl p-5">
-            <p className="text-xs font-medium text-[#71717A]">
+          <div className="bg-surface border border-line rounded-xl p-5">
+            <p className="text-xs font-medium text-muted">
               AST Mutation Kill Rate
             </p>
-            <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-[#FFB84D]">
+            <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-accent">
               {report.mutation_audit
                 ? `${report.mutation_audit.mutation_score_pct.toFixed(2)}%`
                 : "89.29%"}
             </p>
-            <p className="mt-1.5 text-xs text-[#A1A1AA] font-mono tabular-nums">
+            <p className="mt-1.5 text-xs text-secondary font-mono tabular-nums">
               {report.mutation_audit
                 ? `${report.mutation_audit.killed}/${report.mutation_audit.total_mutants} mutants killed`
                 : "core solver & grader"}
             </p>
           </div>
 
-          <div className="bg-[#09090B] border border-[#1F1F22] rounded-xl p-5">
-            <p className="text-xs font-medium text-[#71717A]">
+          <div className="bg-surface border border-line rounded-xl p-5">
+            <p className="text-xs font-medium text-muted">
               Blind Text-Only Audit
             </p>
             <div className="mt-2 flex items-baseline gap-2.5">
-              <p className="text-2xl font-bold font-mono tabular-nums text-[#FAFAFA]">
+              <p className="text-2xl font-bold font-mono tabular-nums text-ink">
                 {report.blind_audit
                   ? `${report.blind_audit.blind_accuracy_pct.toFixed(2)}%`
                   : "N/A"}
@@ -230,15 +228,15 @@ export function OverviewTab({ report }: OverviewTabProps) {
                 <span
                   className={`text-xs font-semibold font-mono ${
                     report.blind_audit.shortcut_gate_passed
-                      ? "text-[#00E599]"
-                      : "text-[#FF2E54]"
+                      ? "text-success"
+                      : "text-danger"
                   }`}
                 >
                   {report.blind_audit.shortcut_gate_passed ? "PASS" : "FAIL"}
                 </span>
               )}
             </div>
-            <p className="mt-1.5 text-xs text-[#A1A1AA] font-mono tabular-nums">
+            <p className="mt-1.5 text-xs text-secondary font-mono tabular-nums">
               {report.blind_audit
                 ? `${report.blind_audit.total_correct}/${report.blind_audit.total_evaluated} correct · gate <= 30%`
                 : "No blind audit loaded"}
@@ -246,17 +244,17 @@ export function OverviewTab({ report }: OverviewTabProps) {
           </div>
 
           <div className="shining-border-card shining-border-subtle rounded-xl p-5">
-            <p className="text-xs font-medium text-[#71717A]">
+            <p className="text-xs font-medium text-muted">
               Paired McNemar Test
             </p>
             <div className="mt-2 flex items-baseline gap-2.5">
-              <p className="text-2xl font-bold font-mono tabular-nums text-[#FF9500]">
+              <p className="text-2xl font-bold font-mono tabular-nums text-accent">
                 {primaryMcNemar
                   ? `p = ${primaryMcNemar.p_value.toFixed(4)}`
                   : "N/A"}
               </p>
             </div>
-            <p className="mt-1.5 text-xs text-[#A1A1AA] font-mono tabular-nums">
+            <p className="mt-1.5 text-xs text-secondary font-mono tabular-nums">
               {primaryMcNemar
                 ? `Δ ${primaryMcNemar.delta_pct > 0 ? "+" : ""}${primaryMcNemar.delta_pct.toFixed(2)}% · ${
                     primaryMcNemar.significant_at_0_05
@@ -271,17 +269,17 @@ export function OverviewTab({ report }: OverviewTabProps) {
 
       {/* Model Leaderboard with 95% Wilson CI */}
       <section className="shining-border-card shining-border-subtle rounded-2xl p-6">
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-5 border-b border-[#1F1F22]">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-5 border-b border-line">
           <div>
-            <h2 className="text-base font-semibold text-[#FAFAFA]">
-              Model Leaderboard &amp; 95% Wilson Confidence Intervals
+            <h2 className="text-base font-semibold text-ink">
+              Model leaderboard
             </h2>
-            <p className="text-xs text-[#A1A1AA] mt-1">
+            <p className="text-xs text-secondary mt-1">
               Format parse errors are tracked independently from visual perception
               and multi-hop reasoning errors.
             </p>
           </div>
-          <span className="text-xs font-mono tabular-nums text-[#71717A]">
+          <span className="text-xs font-mono tabular-nums text-muted">
             Scale: 0% — 50% — 100%
           </span>
         </div>
@@ -289,7 +287,7 @@ export function OverviewTab({ report }: OverviewTabProps) {
         <div className="overflow-x-auto mt-4">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#1F1F22] text-xs font-medium text-[#71717A]">
+              <tr className="border-b border-line text-xs font-medium text-muted">
                 <th className="py-2.5 pr-4">Model</th>
                 <th className="py-2.5 px-4 text-right">Overall Acc</th>
                 <th className="py-2.5 px-4">95% Wilson CI</th>
@@ -299,24 +297,24 @@ export function OverviewTab({ report }: OverviewTabProps) {
                 <th className="py-2.5 pl-4 text-right">Avg Latency</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1F1F22]/70 text-sm">
+            <tbody className="divide-y divide-line/70 text-sm">
               {sortedModels.map((model, idx) => {
                 const style = MODEL_ACCENTS[idx % MODEL_ACCENTS.length];
                 const [ciLow, ciHigh] = model.wilson_ci_95;
                 return (
                   <tr
                     key={model.model_id}
-                    className="hover:bg-[#0D0D0F] transition-colors"
+                    className="hover:bg-raised transition-colors"
                   >
                     <td className="py-3.5 pr-4">
-                      <div className="font-semibold text-[#FAFAFA] font-mono text-xs sm:text-sm">
+                      <div className="font-semibold text-ink font-mono text-xs sm:text-sm">
                         {model.model_id}
                       </div>
-                      <div className="text-xs text-[#71717A] font-mono tabular-nums mt-0.5">
+                      <div className="text-xs text-muted font-mono tabular-nums mt-0.5">
                         {model.correct}/{model.total_tasks} correct
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums font-semibold text-[#FAFAFA]">
+                    <td className="py-3.5 px-4 text-right font-mono tabular-nums font-semibold text-ink">
                       {model.overall_accuracy_pct.toFixed(2)}%
                     </td>
                     <td className="py-3.5 px-4">
@@ -326,30 +324,30 @@ export function OverviewTab({ report }: OverviewTabProps) {
                         ciHigh={ciHigh}
                         accentHex={style.stroke}
                       />
-                      <div className="text-[11px] font-mono tabular-nums text-[#71717A]">
+                      <div className="text-[11px] font-mono tabular-nums text-muted">
                         [{ciLow.toFixed(2)}%, {ciHigh.toFixed(2)}%]
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums font-semibold text-[#00E599]">
+                    <td className="py-3.5 px-4 text-right font-mono tabular-nums font-semibold text-success">
                       {model.vision_lift_pct !== null
                         ? `+${model.vision_lift_pct.toFixed(2)}%`
                         : "—"}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-[#FAFAFA]">
+                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-ink">
                       <div>
                         {model.costume_twin_consistency.consistency_pct.toFixed(2)}
                         %
                       </div>
-                      <div className="text-[11px] text-[#71717A]">
+                      <div className="text-[11px] text-muted">
                         {model.costume_twin_consistency.consistent_pairs}/
                         {model.costume_twin_consistency.total_pairs} pairs
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-[#A1A1AA]">
+                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-secondary">
                       {model.parse_error_count} (
                       {model.parse_error_rate_pct.toFixed(2)}%)
                     </td>
-                    <td className="py-3.5 pl-4 text-right font-mono tabular-nums text-[#A1A1AA]">
+                    <td className="py-3.5 pl-4 text-right font-mono tabular-nums text-secondary">
                       {model.avg_latency_ms.toFixed(0)} ms
                     </td>
                   </tr>
@@ -363,12 +361,12 @@ export function OverviewTab({ report }: OverviewTabProps) {
       {/* Two-Column Diagnostic Split: Task-Type Contrast & Difficulty Cliff */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
         {/* Task-Type Contrast */}
-        <section className="bg-[#09090B] border border-[#1F1F22] rounded-2xl p-6 flex flex-col justify-between">
+        <section className="bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <h2 className="text-base font-semibold text-[#FAFAFA]">
-              Task-Type Contrast (100% Peak vs 27–58% Spatial/Logic)
+            <h2 className="text-base font-semibold text-ink">
+              Accuracy by task
             </h2>
-            <p className="text-xs text-[#A1A1AA] mt-1 leading-relaxed">
+            <p className="text-xs text-secondary mt-1 leading-relaxed">
               Single-point counterfactual peak extraction saturates at 98–100%,
               while spatial curve crossings and joint dual-threshold breaches
               expose persistent VLM perception cliffs.
@@ -378,10 +376,10 @@ export function OverviewTab({ report }: OverviewTabProps) {
               {TASK_TYPE_ORDER.map((taskType) => (
                 <div key={taskType} className="space-y-2.5">
                   <div className="flex items-baseline justify-between">
-                    <span className="text-sm font-semibold text-[#FAFAFA]">
+                    <span className="text-sm font-semibold text-ink">
                       {formatTaskTypeLabel(taskType)}
                     </span>
-                    <span className="text-xs font-mono text-[#71717A]">
+                    <span className="text-xs font-mono text-muted">
                       {taskType}
                     </span>
                   </div>
@@ -394,20 +392,20 @@ export function OverviewTab({ report }: OverviewTabProps) {
                       return (
                         <div key={model.model_id} className="space-y-1">
                           <div className="flex items-center justify-between text-xs">
-                            <span className="font-mono text-[#A1A1AA] truncate max-w-[55%]">
+                            <span className="font-mono text-secondary truncate max-w-[55%]">
                               {formatShortModelId(model.model_id)}
                             </span>
-                            <span className="font-mono tabular-nums text-[#FAFAFA] font-medium">
+                            <span className="font-mono tabular-nums text-ink font-medium">
                               {metric.accuracy_pct.toFixed(2)}%{" "}
-                              <span className="text-[#71717A]">
+                              <span className="text-muted">
                                 ({metric.correct}/{metric.total})
                               </span>
                             </span>
                           </div>
-                          <div className="h-2.5 w-full bg-[#18181B] rounded-full overflow-hidden">
+                          <div className="h-2.5 w-full bg-raised rounded-full overflow-hidden">
                             <div
                               className={`h-full rounded-full ${
-                                isLow ? "bg-[#FF2E54]" : style.fill
+                                isLow ? "bg-danger" : style.fill
                               }`}
                               style={{
                                 width: `${Math.max(2, metric.accuracy_pct)}%`,
@@ -423,25 +421,25 @@ export function OverviewTab({ report }: OverviewTabProps) {
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-[#1F1F22] flex flex-wrap items-center gap-4 text-xs text-[#71717A]">
+          <div className="mt-6 pt-4 border-t border-line flex flex-wrap items-center gap-4 text-xs text-muted">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-[#FF6B00]" />
+              <span className="w-2.5 h-2.5 rounded-sm bg-accent-strong" />
               Primary model (&gt;= 50%)
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-[#FF2E54]" />
+              <span className="w-2.5 h-2.5 rounded-sm bg-danger" />
               Perception cliff (&lt; 50%)
             </span>
           </div>
         </section>
 
         {/* Easy -> Medium -> Hard Difficulty Degradation */}
-        <section className="bg-[#09090B] border border-[#1F1F22] rounded-2xl p-6 flex flex-col justify-between">
+        <section className="bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <h2 className="text-base font-semibold text-[#FAFAFA]">
-              Difficulty Cliff (Easy → Medium → Hard)
+            <h2 className="text-base font-semibold text-ink">
+              Accuracy by difficulty
             </h2>
-            <p className="text-xs text-[#A1A1AA] mt-1 leading-relaxed">
+            <p className="text-xs text-secondary mt-1 leading-relaxed">
               Scaling visual density from 2 series × 6 timestamps (Easy) to 5
               series × 14 timestamps (Hard) drops accuracy by ~20 percentage
               points across both frontier models.
@@ -457,13 +455,13 @@ export function OverviewTab({ report }: OverviewTabProps) {
                 return (
                   <div
                     key={model.model_id}
-                    className="pb-5 last:pb-0 border-b last:border-b-0 border-[#1F1F22] space-y-3"
+                    className="pb-5 last:pb-0 border-b last:border-b-0 border-line space-y-3"
                   >
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-sm font-semibold font-mono text-[#FAFAFA]">
+                      <span className="text-sm font-semibold font-mono text-ink">
                         {formatShortModelId(model.model_id)}
                       </span>
-                      <span className="text-xs font-mono tabular-nums text-[#FF2E54] font-medium">
+                      <span className="text-xs font-mono tabular-nums text-danger font-medium">
                         Easy → Hard: -{drop.toFixed(2)} pp
                       </span>
                     </div>
@@ -478,22 +476,22 @@ export function OverviewTab({ report }: OverviewTabProps) {
                             key={tier}
                             className="grid grid-cols-[64px_1fr_118px] items-center gap-3"
                           >
-                            <span className="text-xs font-medium capitalize text-[#A1A1AA]">
+                            <span className="text-xs font-medium capitalize text-secondary">
                               {tier}
                             </span>
-                            <div className="h-3 bg-[#18181B] rounded-full overflow-hidden">
+                            <div className="h-3 bg-raised rounded-full overflow-hidden">
                               <div
                                 className={`h-full rounded-full ${
-                                  tier === "hard" ? "bg-[#FF2E54]" : style.fill
+                                  tier === "hard" ? "bg-danger" : style.fill
                                 }`}
                                 style={{
                                   width: `${Math.max(2, metric.accuracy_pct)}%`,
                                 }}
                               />
                             </div>
-                            <span className="text-xs font-mono tabular-nums text-right text-[#FAFAFA]">
+                            <span className="text-xs font-mono tabular-nums text-right text-ink">
                               {metric.accuracy_pct.toFixed(1)}%{" "}
-                              <span className="text-[#71717A]">
+                              <span className="text-muted">
                                 [{low.toFixed(0)}–{high.toFixed(0)}]
                               </span>
                             </span>
@@ -507,7 +505,7 @@ export function OverviewTab({ report }: OverviewTabProps) {
             </div>
           </div>
 
-          <p className="mt-6 pt-4 border-t border-[#1F1F22] text-xs text-[#71717A] font-mono tabular-nums">
+          <p className="mt-6 pt-4 border-t border-line text-xs text-muted font-mono tabular-nums">
             Easy: 6 ticks · 2 series · Medium: 10 ticks · 3 series · Hard: 14
             ticks · 5 series
           </p>
@@ -515,11 +513,11 @@ export function OverviewTab({ report }: OverviewTabProps) {
       </div>
 
       {/* Failure Taxonomy Matrix */}
-      <section className="bg-[#09090B] border border-[#1F1F22] rounded-2xl p-6">
-        <h2 className="text-base font-semibold text-[#FAFAFA]">
-          Diagnostic Failure Taxonomy
+      <section className="bg-surface border border-line rounded-2xl p-6">
+        <h2 className="text-base font-semibold text-ink">
+          Failure categories
         </h2>
-        <p className="text-xs text-[#A1A1AA] mt-1">
+        <p className="text-xs text-secondary mt-1">
           Every incorrect prediction is deterministically mapped to a single
           failure root cause directly from the mathematical world state.
         </p>
@@ -527,7 +525,7 @@ export function OverviewTab({ report }: OverviewTabProps) {
         <div className="overflow-x-auto mt-4">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#1F1F22] text-xs font-medium text-[#71717A]">
+              <tr className="border-b border-line text-xs font-medium text-muted">
                 <th className="py-2.5 pr-4">Failure Category</th>
                 {sortedModels.map((model) => (
                   <th
@@ -539,14 +537,14 @@ export function OverviewTab({ report }: OverviewTabProps) {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1F1F22]/70 text-sm">
+            <tbody className="divide-y divide-line/70 text-sm">
               {FAILURE_CATEGORIES.map((category) => (
-                <tr key={category} className="hover:bg-[#0D0D0F]">
+                <tr key={category} className="hover:bg-raised">
                   <td className="py-2.5 pr-4">
-                    <span className="font-medium text-[#FAFAFA]">
+                    <span className="font-medium text-ink">
                       {formatFailureCategoryLabel(category)}
                     </span>
-                    <span className="ml-2 text-xs font-mono text-[#71717A]">
+                    <span className="ml-2 text-xs font-mono text-muted">
                       {category}
                     </span>
                   </td>
@@ -561,12 +559,12 @@ export function OverviewTab({ report }: OverviewTabProps) {
                         key={model.model_id}
                         className={`py-2.5 px-4 text-right font-mono tabular-nums ${
                           count > 0
-                            ? "text-[#FFB84D] font-semibold"
-                            : "text-[#52525B]"
+                            ? "text-accent font-semibold"
+                            : "text-muted"
                         }`}
                       >
                         {count}{" "}
-                        <span className="text-xs font-normal text-[#71717A]">
+                        <span className="text-xs font-normal text-muted">
                           ({pct.toFixed(1)}%)
                         </span>
                       </td>

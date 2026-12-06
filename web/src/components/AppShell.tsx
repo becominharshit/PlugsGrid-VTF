@@ -9,45 +9,40 @@ import { PulseGridLogo } from "@/components/PulseGridLogo";
 const SIDEBAR_STORAGE_KEY = "pulsegrid_sidebar_collapsed";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const [collapsed, setCollapsed] = useState<boolean>(false);
-  const [mobileOpen, setMobileOpen] = useState<boolean>(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(SIDEBAR_STORAGE_KEY);
-      if (saved === "1") {
-        setCollapsed(true);
-      }
+      setCollapsed(window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "1");
     } catch {
-      // Ignore storage access errors
+      // The sidebar still works when local storage is unavailable.
     }
+
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    function closeOnDesktop(event: MediaQueryListEvent) {
+      if (event.matches) setMobileOpen(false);
+    }
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
   }, []);
 
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMobileOpen(false);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [mobileOpen]);
-
   function handleToggleCollapse() {
-    setCollapsed((prev) => {
-      const next = !prev;
-      try {
-        window.localStorage.setItem(SIDEBAR_STORAGE_KEY, next ? "1" : "0");
-      } catch {
-        // Ignore storage errors
-      }
-      return next;
-    });
+    const next = !collapsed;
+    setCollapsed(next);
+    try {
+      window.localStorage.setItem(SIDEBAR_STORAGE_KEY, next ? "1" : "0");
+    } catch {
+      // The sidebar still works when local storage is unavailable.
+    }
   }
 
   return (
-    <div className="min-h-screen bg-[#000000] text-[#FAFAFA] flex flex-col">
+    <div className="flex min-h-screen flex-col bg-canvas text-ink">
+      <a href="#main-content" className="sr-only z-[60] rounded-lg bg-accent px-4 py-2 text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        Skip to content
+      </a>
+
       <Sidebar
         collapsed={collapsed}
         onToggleCollapse={handleToggleCollapse}
@@ -55,46 +50,31 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         onCloseMobile={() => setMobileOpen(false)}
       />
 
-      {/* Mobile Compact Header Bar (<= 56px) */}
-      <header className="lg:hidden sticky top-0 z-30 h-14 px-4 bg-[#000000]/95 backdrop-blur border-b border-[#1F1F22] flex items-center justify-between gap-4">
-        <Link href="/" aria-label="PulseGrid VTF Home">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-line bg-canvas px-4 lg:hidden">
+        <Link href="/" aria-label="PulseGrid home">
           <PulseGridLogo size="sm" />
         </Link>
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
-          aria-label="Open navigation menu"
-          className="w-10 h-10 inline-flex items-center justify-center rounded-lg border border-[#1F1F22] bg-[#09090B] text-[#FAFAFA] hover:border-[#FF6B00]/50 transition-colors"
+          aria-label="Open navigation"
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
+          className="grid size-10 place-items-center rounded-lg border border-line bg-surface text-ink transition-colors hover:border-line-strong"
         >
-          <Menu className="w-5 h-5" />
+          <Menu size={19} aria-hidden="true" />
         </button>
       </header>
 
-      <div
-        className={`flex-1 flex flex-col min-w-0 transition-[padding-left] duration-200 ease-out ${
-          collapsed ? "lg:pl-[72px]" : "lg:pl-[248px]"
-        }`}
-      >
-        <main className="flex-1 w-full">{children}</main>
+      <div className={`flex min-w-0 flex-1 flex-col motion-safe:transition-[padding-left] motion-safe:duration-200 ${collapsed ? "lg:pl-[68px]" : "lg:pl-[216px]"}`}>
+        <main id="main-content" tabIndex={-1} className="w-full flex-1">{children}</main>
 
-        <footer className="border-t border-[#1F1F22] bg-[#000000]">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#71717A]">
-            <span>
-              PulseGrid VTF — Deterministic Visual Task Factory
-            </span>
+        <footer className="border-t border-line">
+          <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-3 px-5 py-5 text-xs text-muted sm:px-8 xl:px-12">
+            <span>PulseGrid VTF</span>
             <div className="flex items-center gap-4">
-              <Link
-                href="/privacy"
-                className="hover:text-[#FFB84D] transition-colors"
-              >
-                Privacy &amp; Security
-              </Link>
-              <Link
-                href="/terms"
-                className="hover:text-[#FFB84D] transition-colors"
-              >
-                Terms &amp; Integrity
-              </Link>
+              <Link href="/privacy" className="transition-colors hover:text-ink">Privacy</Link>
+              <Link href="/terms" className="transition-colors hover:text-ink">Terms</Link>
             </div>
           </div>
         </footer>

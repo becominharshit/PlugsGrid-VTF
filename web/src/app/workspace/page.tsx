@@ -76,25 +76,23 @@ export default function WorkspacePage() {
   }
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#1F1F22]">
+    <div className="max-w-[1280px] mx-auto px-5 sm:px-8 xl:px-12 py-8 sm:py-12 space-y-8">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-line">
         <div className="space-y-1.5">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-            My Saved Runs
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
+            Saved runs
           </h1>
-          <p className="text-sm text-[#A1A1AA] max-w-2xl">
-            Private deterministic seeds, Human-vs-VLM challenge history, and
-            RLVR JSONL export logs scoped strictly to your account via Supabase
-            Row-Level Security.
+          <p className="text-sm text-secondary max-w-2xl">
+            Reopen saved seeds and review your challenge results.
           </p>
         </div>
 
         <Link
           href="/studio"
-          className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#000000] bg-gradient-to-r from-[#FF6B00] via-[#FF9500] to-[#FFB84D] hover:brightness-110 rounded-xl transition-all whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold primary-action rounded-xl transition-all whitespace-nowrap shrink-0"
         >
           <FlaskConical className="w-4 h-4" />
-          New Live Seed
+          New seed
         </Link>
       </div>
 
@@ -105,18 +103,12 @@ export default function WorkspacePage() {
       ) : !user ? (
         <section className="shining-border-card rounded-2xl p-8 max-w-xl space-y-5">
           <div className="space-y-2">
-            <h2 className="text-lg font-semibold text-[#FAFAFA]">
-              Sign in to access your private workspace
+            <h2 className="text-lg font-semibold text-ink">
+              Sign in to view saved runs
             </h2>
-            <p className="text-sm text-[#A1A1AA] leading-relaxed">
-              Your saved telemetry seeds, SHA-256 verification digests, and RLVR
-              export history are isolated per account using Supabase RLS
-              policies (<code className="font-mono text-[#FAFAFA]">auth.uid() = user_id</code>).
-            </p>
             {!configured && (
-              <p className="text-xs font-mono text-[#FFB84D] pt-1">
-                Note: Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY
-                in your deployment environment to enable live cloud sync.
+              <p className="text-xs font-mono text-accent pt-1">
+                Workspace sign-in is unavailable.
               </p>
             )}
           </div>
@@ -124,55 +116,54 @@ export default function WorkspacePage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#000000] bg-gradient-to-r from-[#FF6B00] via-[#FF9500] to-[#FFB84D] hover:brightness-110 rounded-xl transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold primary-action rounded-xl transition-all"
             >
               <LogIn className="w-4 h-4" />
-              Sign In or Create Account
+              Sign in
             </Link>
             <Link
               href="/lab"
-              className="px-4 py-2.5 text-sm font-semibold text-[#FAFAFA] bg-[#0D0D0F] hover:bg-[#141417] border border-[#1F1F22] rounded-xl transition-colors"
+              className="secondary-action px-4 py-2.5 text-sm font-semibold rounded-xl"
             >
-              Browse Public Benchmark Lab
+              View benchmark
             </Link>
           </div>
         </section>
       ) : fetching ? (
         <div className="py-12">
-          <PulseMatrixLoader label="Loading saved runs..." compact />
+          <PulseMatrixLoader label="Loading saved runs…" compact />
         </div>
       ) : (
         <div className="space-y-4">
           {error && (
-            <div className="bg-[#FF2E54]/[0.08] border border-[#FF2E54]/30 rounded-xl p-4 text-xs font-mono text-[#FFB4C2]">
+            <div className="bg-danger/[0.08] border border-danger/30 rounded-xl p-4 text-xs font-mono text-[#FFB4C2]">
               {error}
             </div>
           )}
 
           {seeds.length === 0 ? (
-            <section className="bg-[#09090B] border border-[#1F1F22] rounded-2xl p-10 text-center space-y-4">
-              <BookmarkCheck className="w-7 h-7 text-[#FF9500] mx-auto" />
+            <section className="bg-surface border border-line rounded-2xl p-10 text-center space-y-4">
+              <BookmarkCheck className="w-7 h-7 text-accent mx-auto" />
               <div className="space-y-1">
-                <h2 className="text-base font-semibold text-[#FAFAFA]">
+                <h2 className="text-base font-semibold text-ink">
                   No saved seeds yet
                 </h2>
-                <p className="text-xs text-[#A1A1AA] max-w-md mx-auto leading-relaxed">
-                  Generate a chart in Live Seed Studio and click Save Seed to My
-                  Workspace to persist deterministic seeds under your account.
+                <p className="text-xs text-secondary max-w-md mx-auto leading-relaxed">
+                  Generate a chart in Studio and choose Save seed.
                 </p>
               </div>
               <div className="pt-1 flex justify-center gap-3">
                 <Link
                   href="/studio"
-                  className="px-4 py-2 text-xs font-semibold text-[#000000] bg-gradient-to-r from-[#FF6B00] to-[#FFB84D] rounded-xl"
+                  className="px-4 py-2 text-xs font-semibold primary-action rounded-xl"
                 >
-                  Open Live Seed Studio
+                  Open Studio
                 </Link>
                 <Link
                   href="/lab"
-                  className="px-4 py-2 text-xs font-semibold text-[#FAFAFA] bg-[#141417] border border-[#2E2E33] rounded-xl"
+                  className="px-4 py-2 text-xs font-semibold text-ink bg-raised border border-line-strong rounded-xl"
                 >
-                  Open Benchmark Lab
+                  View benchmark
                 </Link>
               </div>
             </section>
@@ -192,39 +183,39 @@ export default function WorkspacePage() {
                 return (
                   <article
                     key={item.id}
-                    className="bg-[#09090B] border border-[#1F1F22] hover:border-[#2E2E33] rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-colors"
+                    className="bg-surface border border-line hover:border-line-strong rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-colors"
                   >
                     <div className="space-y-1.5 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-                        <span className="text-[#FFB84D] font-semibold">
+                        <span className="text-accent font-semibold">
                           Seed {item.seed}
                         </span>
-                        <span aria-hidden="true" className="text-[#52525B]">
+                        <span aria-hidden="true" className="text-muted">
                           ·
                         </span>
-                        <span className="text-[#FAFAFA]">
+                        <span className="text-ink">
                           {formatTaskTypeLabel(item.task_type)}
                         </span>
-                        <span aria-hidden="true" className="text-[#52525B]">
+                        <span aria-hidden="true" className="text-muted">
                           ·
                         </span>
-                        <span className="capitalize text-[#A1A1AA]">
+                        <span className="capitalize text-secondary">
                           {item.difficulty}
                         </span>
-                        <span aria-hidden="true" className="text-[#52525B]">
+                        <span aria-hidden="true" className="text-muted">
                           ·
                         </span>
-                        <span className="text-[#71717A]">{item.theme}</span>
+                        <span className="text-muted">{item.theme}</span>
                       </div>
 
-                      <p className="text-sm text-[#FAFAFA] leading-relaxed">
+                      <p className="text-sm text-ink leading-relaxed">
                         {item.question}
                       </p>
 
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-[#71717A]">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-muted">
                         <span>
                           Truth:{" "}
-                          <strong className="text-[#00E599]">
+                          <strong className="text-success">
                             {item.exact_answer}
                           </strong>
                         </span>
@@ -234,8 +225,8 @@ export default function WorkspacePage() {
                             <strong
                               className={
                                 guessMatchesTruth
-                                  ? "text-[#00E599]"
-                                  : "text-[#FF2E54]"
+                                  ? "text-success"
+                                  : "text-danger"
                               }
                             >
                               {item.user_guess}
@@ -254,11 +245,11 @@ export default function WorkspacePage() {
                         onClick={() =>
                           handleCopyHash(item.id, item.image_sha256)
                         }
-                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono text-[#A1A1AA] hover:text-[#FAFAFA] bg-[#0D0D0F] border border-[#1F1F22] rounded-xl transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono text-secondary hover:text-ink bg-raised border border-line rounded-xl transition-colors"
                       >
                         {copiedId === item.id ? (
                           <>
-                            <Check className="w-3.5 h-3.5 text-[#00E599]" />
+                            <Check className="w-3.5 h-3.5 text-success" />
                             SHA Copied
                           </>
                         ) : (
@@ -271,7 +262,7 @@ export default function WorkspacePage() {
 
                       <Link
                         href={studioHref}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#FFB84D] bg-[#14100C] hover:bg-[#1E160E] border border-[#FF6B00]/40 rounded-xl transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-accent bg-accent-soft hover:bg-accent-soft border border-accent-strong/40 rounded-xl transition-colors"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         Re-open
@@ -282,7 +273,7 @@ export default function WorkspacePage() {
                         onClick={() => handleDelete(item.id)}
                         disabled={deletingId === item.id}
                         aria-label={`Delete saved seed ${item.seed}`}
-                        className="inline-flex items-center justify-center w-9 h-9 text-[#71717A] hover:text-[#FF2E54] bg-[#0D0D0F] border border-[#1F1F22] rounded-xl transition-colors disabled:opacity-50"
+                        className="inline-flex items-center justify-center w-9 h-9 text-muted hover:text-danger bg-raised border border-line rounded-xl transition-colors disabled:opacity-50"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

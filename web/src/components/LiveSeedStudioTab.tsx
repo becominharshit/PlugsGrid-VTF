@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
+  Activity,
   AlertCircle,
   BookmarkCheck,
   Check,
@@ -242,23 +243,21 @@ export function LiveSeedStudioTab({
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#1F1F22]">
+    <div className="page-enter space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-line">
         <div className="space-y-1.5">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-            Live Seed Studio &amp; Human-vs-VLM Challenge
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
+            Studio
           </h1>
-          <p className="text-sm text-[#A1A1AA] max-w-2xl">
-            Synthesize a fresh 768×512 ICU vital-sign trend chart (normalized
-            units) from any integer seed. Ground truth stays hidden until you
-            submit your visual guess or reveal the deterministic solution.
+          <p className="text-sm text-secondary max-w-2xl">
+            Generate a chart from a seed, answer the question, then check your result.
           </p>
         </div>
 
         {humanScore.attempted > 0 && (
-          <div className="text-xs font-mono tabular-nums text-[#A1A1AA] bg-[#09090B] border border-[#1F1F22] rounded-xl px-4 py-2.5 shrink-0">
+          <div className="text-xs font-mono tabular-nums text-secondary bg-surface border border-line rounded-xl px-4 py-2.5 shrink-0">
             Session Score:{" "}
-            <span className="text-[#00E599] font-semibold">
+            <span className="text-success font-semibold">
               {humanScore.correct}/{humanScore.attempted}
             </span>{" "}
             (
@@ -267,24 +266,19 @@ export function LiveSeedStudioTab({
         )}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(280px,32%)_minmax(0,1fr)] gap-5 items-start">
         {/* Left: Seed Synthesis Control Console */}
         <section className="shining-border-card shining-border-subtle rounded-2xl p-6">
-          <h2 className="text-base font-semibold text-[#FAFAFA]">
-            Deterministic Synthesis Parameters
+          <h2 className="text-base font-semibold text-ink">
+            Chart settings
           </h2>
-          <p className="text-xs text-[#A1A1AA] mt-1 leading-relaxed">
-            Every output depends solely on (seed, task type, difficulty, theme)
-            with isolated RNG and deterministic Agg PNG rendering.
-          </p>
-
           <form onSubmit={handleGenerate} className="mt-5 space-y-5">
             <div>
               <label
                 htmlFor="seed-input"
-                className="block text-xs font-medium text-[#A1A1AA] mb-2"
+                className="block text-xs font-medium text-secondary mb-2"
               >
-                Deterministic Integer Seed
+                Seed
               </label>
               <NeonInputBox active={loading}>
                 <div className="flex items-center gap-2">
@@ -297,32 +291,32 @@ export function LiveSeedStudioTab({
                     value={seedText}
                     onChange={(e) => setSeedText(e.target.value)}
                     placeholder="Enter seed (e.g. 2026)"
-                    className="flex-1 bg-transparent text-base font-mono tabular-nums text-[#FAFAFA] placeholder:text-[#52525B] focus:outline-none"
+                    className="min-w-0 flex-1 bg-transparent text-base font-mono tabular-nums text-ink placeholder:text-muted focus:outline-none"
                     required
                   />
                   <button
                     type="button"
                     onClick={handleRandomizeSeed}
                     aria-label="Randomize seed"
-                    className="h-9 px-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#FAFAFA] bg-[#141417] hover:bg-[#1F1F22] border border-[#2E2E33] rounded-lg transition-colors whitespace-nowrap"
+                    className="h-9 px-3 inline-flex items-center gap-1.5 text-xs font-medium text-ink bg-raised hover:bg-line border border-line-strong rounded-lg transition-colors whitespace-nowrap"
                   >
-                    <Shuffle className="w-3.5 h-3.5 text-[#FFB84D]" />
+                    <Shuffle className="w-3.5 h-3.5 text-accent" />
                     Random
                   </button>
                 </div>
               </NeonInputBox>
 
-              <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] text-[#71717A] mr-1">Presets:</span>
+              <div role="group" aria-label="Seed presets" className="mt-2.5 flex flex-wrap items-center gap-1.5">
                 {PRESET_SEEDS.map((preset) => (
                   <button
                     key={preset}
                     type="button"
+                    aria-pressed={seedText === String(preset)}
                     onClick={() => setSeedText(String(preset))}
                     className={`px-2 py-1 text-[11px] font-mono tabular-nums rounded-md border transition-colors ${
                       seedText === String(preset)
-                        ? "bg-[#14100C] border-[#FF6B00]/50 text-[#FFB84D]"
-                        : "bg-[#0D0D0F] border-[#1F1F22] text-[#A1A1AA] hover:text-[#FAFAFA]"
+                        ? "bg-accent-soft border-accent-strong/50 text-accent"
+                        : "bg-raised border-line text-secondary hover:text-ink"
                     }`}
                   >
                     {preset}
@@ -334,42 +328,43 @@ export function LiveSeedStudioTab({
             <div>
               <label
                 htmlFor="task-type-select"
-                className="block text-xs font-medium text-[#A1A1AA] mb-1.5"
+                className="block text-xs font-medium text-secondary mb-1.5"
               >
-                Task Type
+                Task type
               </label>
               <select
                 id="task-type-select"
                 value={taskType}
                 onChange={(e) => setTaskType(e.target.value as TaskType)}
-                className="w-full h-10 px-3 text-sm bg-[#0A0A0A] border border-[#1F1F22] rounded-xl text-[#FAFAFA] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                className="w-full h-10 px-3 text-sm bg-surface border border-line rounded-xl text-ink focus:outline-none focus:ring-2 focus:ring-accent-strong"
               >
                 <option value="curve_crossings">
-                  Curve Crossings (Spatial Tracking)
+                  Curve crossings
                 </option>
                 <option value="threshold_breach">
-                  Threshold Breach (Joint AND Logic)
+                  Threshold breach
                 </option>
                 <option value="counterfactual_peak">
-                  Counterfactual Peak (Anti-Prior Trap)
+                  Counterfactual peak
                 </option>
               </select>
             </div>
 
             <div>
-              <span className="block text-xs font-medium text-[#A1A1AA] mb-1.5">
-                Difficulty Tier
+              <span className="block text-xs font-medium text-secondary mb-1.5">
+                Difficulty
               </span>
-              <div className="grid grid-cols-3 gap-1.5 p-1 bg-[#0A0A0A] border border-[#1F1F22] rounded-xl">
+              <div className="grid grid-cols-3 gap-1.5 p-1 bg-surface border border-line rounded-xl">
                 {(["easy", "medium", "hard"] as const).map((tier) => (
                   <button
                     key={tier}
                     type="button"
+                    aria-pressed={difficulty === tier}
                     onClick={() => setDifficulty(tier)}
                     className={`py-2 text-xs font-semibold capitalize rounded-lg transition-colors ${
                       difficulty === tier
-                        ? "bg-[#18120C] text-[#FFF3C4] border border-[#FF6B00]/40"
-                        : "text-[#A1A1AA] hover:text-[#FAFAFA] border border-transparent"
+                        ? "bg-accent-soft text-accent border border-accent-strong/40"
+                        : "text-secondary hover:text-ink border border-transparent"
                     }`}
                   >
                     {tier}
@@ -379,28 +374,30 @@ export function LiveSeedStudioTab({
             </div>
 
             <div>
-              <span className="block text-xs font-medium text-[#A1A1AA] mb-1.5">
-                Chart Theme
+              <span className="block text-xs font-medium text-secondary mb-1.5">
+                Chart theme
               </span>
-              <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#0A0A0A] border border-[#1F1F22] rounded-xl">
+              <div className="grid grid-cols-2 gap-1.5 p-1 bg-surface border border-line rounded-xl">
                 <button
                   type="button"
+                  aria-pressed={theme === "icu_dark"}
                   onClick={() => setTheme("icu_dark")}
                   className={`py-2 text-xs font-semibold rounded-lg transition-colors ${
                     theme === "icu_dark"
-                      ? "bg-[#18120C] text-[#FFF3C4] border border-[#FF6B00]/40"
-                      : "text-[#A1A1AA] hover:text-[#FAFAFA] border border-transparent"
+                      ? "bg-accent-soft text-accent border border-accent-strong/40"
+                      : "text-secondary hover:text-ink border border-transparent"
                   }`}
                 >
                   ICU Dark
                 </button>
                 <button
                   type="button"
+                  aria-pressed={theme === "clinical_light"}
                   onClick={() => setTheme("clinical_light")}
                   className={`py-2 text-xs font-semibold rounded-lg transition-colors ${
                     theme === "clinical_light"
-                      ? "bg-[#18120C] text-[#FFF3C4] border border-[#FF6B00]/40"
-                      : "text-[#A1A1AA] hover:text-[#FAFAFA] border border-transparent"
+                      ? "bg-accent-soft text-accent border border-accent-strong/40"
+                      : "text-secondary hover:text-ink border border-transparent"
                   }`}
                 >
                   Clinical Light
@@ -411,92 +408,59 @@ export function LiveSeedStudioTab({
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-11 px-4 inline-flex items-center justify-center gap-2 text-sm font-semibold text-[#000000] bg-gradient-to-r from-[#FF6B00] via-[#FF9500] to-[#FFB84D] hover:brightness-110 disabled:opacity-60 rounded-xl transition-all"
+              className="w-full h-11 px-4 inline-flex items-center justify-center gap-2 text-sm font-semibold primary-action disabled:opacity-60 rounded-xl transition-all"
             >
               <Play className="w-4 h-4 fill-current" />
-              {loading
-                ? `Synthesizing (${elapsedSec}s)...`
-                : "Generate & Challenge"}
+              {loading ? "Generating…" : "Generate chart"}
             </button>
 
-            {loading && (
+            {loading && result && (
               <div className="pt-1 flex flex-col items-center gap-3">
-                <PulseMatrixLoader
-                  label={
-                    elapsedSec >= 4
-                      ? `Waking Render API (${elapsedSec}s)...`
-                      : "Generating & Verifying..."
-                  }
-                  compact
-                />
-                {elapsedSec >= 4 && (
-                  <p className="text-[11px] text-[#FFB84D] text-center leading-relaxed">
-                    Render free-tier cold starts can take 30–60s. Waiting up to
-                    90s while keeping all static lab routes instant.
-                  </p>
-                )}
+                <PulseMatrixLoader label="Generating chart…" compact />
               </div>
             )}
-
-            <p className="text-[11px] font-mono text-[#52525B] break-all">
-              Endpoint: {API_BASE_URL}/api/generate
-            </p>
           </form>
         </section>
 
         {/* Right: Rendered Chart, Challenge Mode & Ground-Truth Inspector */}
-        <section className="bg-[#09090B] border border-[#1F1F22] rounded-2xl p-6 min-h-[520px]">
+        <section aria-label="Chart preview" className="min-w-0 bg-surface border border-line rounded-2xl p-4 sm:p-6">
           {loading && !result ? (
-            <div className="h-full min-h-[440px] flex flex-col items-center justify-center gap-4 text-center">
-              <PulseMatrixLoader
-                label={
-                  elapsedSec >= 4
-                    ? `Waking Backend (${elapsedSec}s)...`
-                    : "Generating Telemetry Chart..."
-                }
-              />
-              <p className="text-xs text-[#71717A] max-w-sm">
-                Computing deterministic world state, headless 768×512 Agg PNG,
-                SHA-256 digest, and layout sanity verification.
-              </p>
+            <div className="min-h-[310px] sm:min-h-[420px] flex flex-col items-center justify-center gap-4 text-center">
+              <PulseMatrixLoader label="Generating chart…" />
+              {elapsedSec >= 4 && (
+                <p className="text-xs text-muted">The generator can take up to a minute to start.</p>
+              )}
             </div>
           ) : error ? (
-            <div className="bg-[#FF2E54]/[0.07] border border-[#FF2E54]/30 rounded-xl p-5 flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-[#FF2E54] shrink-0 mt-0.5" />
+            <div className="bg-danger/[0.07] border border-danger/30 rounded-xl p-5 flex items-start gap-3">
+              <AlertCircle className="w-5 h-5 text-danger shrink-0 mt-0.5" />
               <div className="space-y-1.5">
-                <h3 className="text-sm font-semibold text-[#FAFAFA]">
-                  Live Generator Backend Unreachable
+                <h3 className="text-sm font-semibold text-ink">
+                  Couldn’t generate the chart
                 </h3>
                 <p className="text-xs text-[#FFB4C2] leading-relaxed">
                   {error}
                 </p>
-                <p className="text-xs text-[#A1A1AA]">
-                  All static pages (Benchmark Lab, Failure Gallery, Validation
-                  &amp; Evidence) load instantaneously from Vercel static assets.
-                </p>
               </div>
             </div>
           ) : !result ? (
-            <div className="h-full min-h-[440px] flex flex-col items-center justify-center text-center px-4 space-y-5">
-              <PulseMatrixLoader label="Awaiting Seed..." compact />
+            <div className="min-h-[310px] sm:min-h-[420px] flex flex-col items-center justify-center text-center px-4 space-y-4">
+              <span className="sample-icon">
+                <Activity size={17} aria-hidden="true" />
+              </span>
               <div className="space-y-1.5 max-w-md">
-                <p className="text-sm font-semibold text-[#FAFAFA]">
-                  Ready to synthesize a deterministic visual challenge
+                <p className="text-sm font-semibold text-ink">
+                  Chart preview
                 </p>
-                <p className="text-xs text-[#A1A1AA] leading-relaxed">
-                  Pick any integer seed on the left and click{" "}
-                  <span className="text-[#FFB84D] font-medium">
-                    Generate &amp; Challenge
-                  </span>
-                  . Solve the telemetry question by eye before revealing the
-                  deterministic ground truth.
+                <p className="text-xs text-secondary leading-relaxed">
+                  Choose your settings and generate a chart to start.
                 </p>
               </div>
             </div>
           ) : (
             <div className="space-y-6">
               {/* Rendered 768x512 Chart */}
-              <div className="border border-[#1F1F22] rounded-xl overflow-hidden bg-[#000000]">
+              <div className="border border-line rounded-xl overflow-hidden bg-canvas">
                 <img
                   src={result.image_data_url}
                   alt={`Generated PulseGrid chart ${result.task_id}`}
@@ -508,11 +472,11 @@ export function LiveSeedStudioTab({
               {/* Human-vs-VLM Challenge Card */}
               <div className="shining-border-card rounded-2xl p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#FFB84D]">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-accent">
                     {truthRevealed ? (
-                      <Eye className="w-4 h-4 text-[#00E599]" />
+                      <Eye className="w-4 h-4 text-success" />
                     ) : (
-                      <Lock className="w-4 h-4 text-[#FF9500]" />
+                      <Lock className="w-4 h-4 text-accent" />
                     )}
                     <span>
                       {truthRevealed
@@ -520,18 +484,18 @@ export function LiveSeedStudioTab({
                         : "Human-vs-VLM Challenge — Ground Truth Locked"}
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono text-[#71717A]">
+                  <span className="text-[11px] font-mono text-muted">
                     Answer type: {result.ground_truth.answer_type}
                   </span>
                 </div>
 
-                <p className="text-sm text-[#FAFAFA] leading-relaxed">
+                <p className="text-sm text-ink leading-relaxed">
                   {result.question}
                 </p>
 
                 {result.allowed_choices && result.allowed_choices.length > 0 && (
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] text-[#71717A]">Choices:</span>
+                    <span className="text-[11px] text-muted">Choices:</span>
                     {result.allowed_choices.map((choice) => (
                       <button
                         key={choice}
@@ -539,8 +503,8 @@ export function LiveSeedStudioTab({
                         onClick={() => setHumanGuess(choice)}
                         className={`px-2.5 py-1 text-xs font-mono rounded-lg border transition-colors ${
                           humanGuess === choice
-                            ? "bg-[#18120C] border-[#FF6B00]/50 text-[#FFF3C4]"
-                            : "bg-[#0D0D0F] border-[#1F1F22] text-[#A1A1AA] hover:text-[#FAFAFA]"
+                            ? "bg-accent-soft border-accent-strong/50 text-accent"
+                            : "bg-raised border-line text-secondary hover:text-ink"
                         }`}
                       >
                         {choice}
@@ -550,7 +514,7 @@ export function LiveSeedStudioTab({
                 )}
 
                 <form onSubmit={handleCheckHumanGuess} className="space-y-3">
-                  <NeonInputBox active={!truthRevealed}>
+                  <NeonInputBox>
                     <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
                       <label htmlFor="human-guess-input" className="sr-only">
                         Your visual answer
@@ -565,12 +529,12 @@ export function LiveSeedStudioTab({
                             ? "Enter your exact integer count..."
                             : "Enter exact sensor name (e.g. Sensor-C)..."
                         }
-                        className="flex-1 bg-transparent text-sm font-mono text-[#FAFAFA] placeholder:text-[#52525B] focus:outline-none"
+                        className="flex-1 bg-transparent text-sm font-mono text-ink placeholder:text-muted focus:outline-none"
                       />
                       <div className="flex items-center gap-2 shrink-0">
                         <button
                           type="submit"
-                          className="h-9 px-4 text-xs font-semibold text-[#000000] bg-gradient-to-r from-[#FF6B00] to-[#FFB84D] hover:brightness-110 rounded-lg transition-all whitespace-nowrap"
+                          className="h-9 px-4 text-xs font-semibold primary-action rounded-lg transition-all whitespace-nowrap"
                         >
                           Check Answer
                         </button>
@@ -578,7 +542,7 @@ export function LiveSeedStudioTab({
                           <button
                             type="button"
                             onClick={() => setTruthRevealed(true)}
-                            className="h-9 px-3.5 text-xs font-semibold text-[#FAFAFA] bg-[#141417] hover:bg-[#1F1F22] border border-[#2E2E33] rounded-lg transition-colors whitespace-nowrap"
+                            className="h-9 px-3.5 text-xs font-semibold text-ink bg-raised hover:bg-line border border-line-strong rounded-lg transition-colors whitespace-nowrap"
                           >
                             Reveal Math Truth
                           </button>
@@ -592,10 +556,10 @@ export function LiveSeedStudioTab({
                   <div
                     className={`rounded-xl px-4 py-3 text-xs font-mono border ${
                       gradeResult.isCorrect
-                        ? "bg-[#00E599]/[0.08] border-[#00E599]/35 text-[#00E599]"
+                        ? "bg-success/[0.08] border-success/35 text-success"
                         : gradeResult.category === "OFF_BY_ONE"
-                        ? "bg-[#FFB84D]/[0.08] border-[#FFB84D]/35 text-[#FFB84D]"
-                        : "bg-[#FF2E54]/[0.08] border-[#FF2E54]/35 text-[#FF2E54]"
+                        ? "bg-accent/[0.08] border-accent/35 text-accent"
+                        : "bg-danger/[0.08] border-danger/35 text-danger"
                     }`}
                   >
                     {gradeResult.message}
@@ -603,16 +567,16 @@ export function LiveSeedStudioTab({
                 )}
 
                 {truthRevealed && (
-                  <div className="pt-3 border-t border-[#1F1F22] space-y-3">
+                  <div className="pt-3 border-t border-line space-y-3">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <span className="text-xs font-medium text-[#A1A1AA]">
+                      <span className="text-xs font-medium text-secondary">
                         Deterministic Ground Truth
                       </span>
-                      <span className="text-xl font-bold font-mono tabular-nums text-[#00E599]">
+                      <span className="text-xl font-bold font-mono tabular-nums text-success">
                         {String(result.ground_truth.exact_answer)}
                       </span>
                     </div>
-                    <pre className="text-[11px] font-mono text-[#A1A1AA] bg-[#050506] border border-[#1F1F22] rounded-xl p-3.5 overflow-x-auto">
+                    <pre className="text-[11px] font-mono text-secondary bg-canvas border border-line rounded-xl p-3.5 overflow-x-auto">
                       {JSON.stringify(
                         result.ground_truth.intermediate_steps,
                         null,
@@ -624,35 +588,31 @@ export function LiveSeedStudioTab({
               </div>
 
               {/* Workspace Save Action Row */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#0D0D0F] border border-[#1F1F22] rounded-xl p-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-raised border border-line rounded-xl p-4">
                 <div className="space-y-0.5">
-                  <p className="text-xs font-semibold text-[#FAFAFA]">
-                    Persist this seed to your workspace
+                  <p className="text-xs font-semibold text-ink">
+                    Save this chart and your answer
                   </p>
-                  {saveMessage ? (
+                  {saveMessage && (
                     <p
+                      role="status"
                       className={`text-xs ${
                         saveMessage.tone === "ok"
-                          ? "text-[#00E599]"
+                          ? "text-success"
                           : saveMessage.tone === "warn"
-                          ? "text-[#FFB84D]"
-                          : "text-[#FF2E54]"
+                          ? "text-accent"
+                          : "text-danger"
                       }`}
                     >
                       {saveMessage.text}{" "}
                       {saveMessage.tone === "warn" && (
                         <Link
                           href="/login"
-                          className="underline text-[#FFF3C4] hover:text-[#FFB84D]"
+                          className="underline text-accent hover:text-accent"
                         >
                           Go to Sign In
                         </Link>
                       )}
-                    </p>
-                  ) : (
-                    <p className="text-xs text-[#71717A]">
-                      Stores seed parameters, SHA-256 digest, and your challenge
-                      result under Supabase RLS isolation.
                     </p>
                   )}
                 </div>
@@ -661,28 +621,28 @@ export function LiveSeedStudioTab({
                   type="button"
                   onClick={handleSaveToWorkspace}
                   disabled={savingRun}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold text-[#FAFAFA] bg-[#14100C] hover:bg-[#1E160E] border border-[#FF6B00]/45 rounded-xl transition-colors whitespace-nowrap shrink-0 disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold text-ink bg-accent-soft hover:bg-accent-soft border border-accent-strong/45 rounded-xl transition-colors whitespace-nowrap shrink-0 disabled:opacity-60"
                 >
-                  <BookmarkCheck className="w-4 h-4 text-[#FFB84D]" />
-                  {savingRun ? "Saving..." : "Save Seed to My Workspace"}
+                  <BookmarkCheck className="w-4 h-4 text-accent" />
+                  {savingRun ? "Saving…" : "Save seed"}
                 </button>
               </div>
 
               {/* SHA-256 & Post-Render Sanity Verifier */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-[#0D0D0F] border border-[#1F1F22] rounded-xl p-4 space-y-2">
+                <div className="bg-raised border border-line rounded-xl p-4 space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-[#FAFAFA]">
+                    <span className="text-xs font-semibold text-ink">
                       Image SHA-256
                     </span>
                     <button
                       type="button"
                       onClick={() => handleCopySha(result.image_sha256)}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#FFB84D] hover:text-[#FFF3C4]"
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-accent hover:text-accent"
                     >
                       {copiedSha ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-[#00E599]" />
+                          <Check className="w-3.5 h-3.5 text-success" />
                           Copied
                         </>
                       ) : (
@@ -693,30 +653,30 @@ export function LiveSeedStudioTab({
                       )}
                     </button>
                   </div>
-                  <p className="text-xs font-mono text-[#A1A1AA] break-all">
+                  <p className="text-xs font-mono text-secondary break-all">
                     {result.image_sha256}
                   </p>
-                  <p className="text-[11px] font-mono text-[#71717A]">
+                  <p className="text-[11px] font-mono text-muted">
                     Task ID: {result.task_id}
                   </p>
                 </div>
 
-                <div className="bg-[#0D0D0F] border border-[#1F1F22] rounded-xl p-4 space-y-2">
+                <div className="bg-raised border border-line rounded-xl p-4 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#FAFAFA]">
+                    <span className="text-xs font-semibold text-ink">
                       Post-Render Sanity Verifier
                     </span>
                     <span
                       className={`text-xs font-mono font-bold ${
                         result.sanity.passed
-                          ? "text-[#00E599]"
-                          : "text-[#FF2E54]"
+                          ? "text-success"
+                          : "text-danger"
                       }`}
                     >
                       {result.sanity.passed ? "PASSED" : "FAILED"}
                     </span>
                   </div>
-                  <p className="text-xs font-mono tabular-nums text-[#A1A1AA]">
+                  <p className="text-xs font-mono tabular-nums text-secondary">
                     {result.sanity.width}×{result.sanity.height} px · contrast σ
                     = {result.sanity.contrast_std.toFixed(2)}
                   </p>
@@ -725,7 +685,7 @@ export function LiveSeedStudioTab({
                       <span
                         key={key}
                         className={`text-[11px] font-mono ${
-                          ok ? "text-[#00E599]" : "text-[#FF2E54]"
+                          ok ? "text-success" : "text-danger"
                         }`}
                       >
                         {ok ? "✓" : "✗"} {key}
@@ -736,12 +696,12 @@ export function LiveSeedStudioTab({
               </div>
 
               {/* Collapsible TelemetryWorldState JSON */}
-              <div className="border-t border-[#1F1F22] pt-4">
+              <div className="border-t border-line pt-4">
                 <button
                   type="button"
                   onClick={() => setShowWorldJson((open) => !open)}
                   aria-expanded={showWorldJson}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A1A1AA] hover:text-[#FFB84D] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary hover:text-accent transition-colors"
                 >
                   {showWorldJson ? (
                     <ChevronDown className="w-4 h-4" />
@@ -752,7 +712,7 @@ export function LiveSeedStudioTab({
                 </button>
 
                 {showWorldJson && (
-                  <pre className="mt-3 max-h-96 overflow-auto text-[11px] font-mono text-[#A1A1AA] bg-[#050506] border border-[#1F1F22] rounded-xl p-4">
+                  <pre className="mt-3 max-h-96 overflow-auto text-[11px] font-mono text-secondary bg-canvas border border-line rounded-xl p-4">
                     {JSON.stringify(result.world_state, null, 2)}
                   </pre>
                 )}

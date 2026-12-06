@@ -117,26 +117,33 @@ const LEVEL_STYLES: Record<
 };
 
 export function PulseMatrixLoader({
-  label = "Generating...",
+  label = "Generating…",
   compact = false,
   className = "",
 }: PulseMatrixLoaderProps) {
   const [frameIndex, setFrameIndex] = useState<number>(0);
 
   useEffect(() => {
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setFrameIndex(2);
-      return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
+    function syncAnimation() {
+      window.clearInterval(timer);
+      if (motion.matches || document.hidden) {
+        setFrameIndex(2);
+      } else {
+        timer = window.setInterval(() => {
+          setFrameIndex((prev) => (prev + 1) % MATRIX_FRAMES.length);
+        }, 170);
+      }
     }
-
-    const timer = window.setInterval(() => {
-      setFrameIndex((prev) => (prev + 1) % MATRIX_FRAMES.length);
-    }, 170);
-
-    return () => window.clearInterval(timer);
+    syncAnimation();
+    motion.addEventListener("change", syncAnimation);
+    document.addEventListener("visibilitychange", syncAnimation);
+    return () => {
+      window.clearInterval(timer);
+      motion.removeEventListener("change", syncAnimation);
+      document.removeEventListener("visibilitychange", syncAnimation);
+    };
   }, []);
 
   const grid = MATRIX_FRAMES[frameIndex];
@@ -146,10 +153,9 @@ export function PulseMatrixLoader({
   return (
     <div
       role="status"
-      aria-live="polite"
-      className={`inline-flex items-center ${
-        compact ? "gap-3 px-4 py-2.5 rounded-xl" : "gap-4 px-5 py-3.5 rounded-2xl"
-      } bg-[#060607] border border-[#1F1F22] shadow-[0_0_28px_rgba(255,107,0,0.08)] ${className}`}
+      className={`inline-flex max-w-full items-center rounded-xl border border-line bg-canvas ${
+        compact ? "gap-2.5 px-3 py-2" : "gap-3 px-4 py-2.5"
+      } ${className}`}
     >
       <div
         className={`grid grid-cols-7 ${gapClass} shrink-0`}
@@ -161,7 +167,7 @@ export function PulseMatrixLoader({
             return (
               <span
                 key={`${rIdx}-${cIdx}`}
-                className={`${dotSizeClass} rounded-[1.5px] transition-colors duration-150`}
+                className={`${dotSizeClass} rounded-[1px] motion-safe:transition-colors motion-safe:duration-150`}
                 style={style}
               />
             );
@@ -170,9 +176,7 @@ export function PulseMatrixLoader({
       </div>
 
       <span
-        className={`font-display font-medium tracking-tight solar-shimmer-text whitespace-nowrap ${
-          compact ? "text-sm" : "text-base"
-        }`}
+        className={`matrix-label font-medium ${compact ? "text-xs" : "text-sm"}`}
       >
         {label}
       </span>

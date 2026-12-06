@@ -30,12 +30,12 @@ function ChartThumbnail({
 
   if (failed) {
     return (
-      <div className="w-full aspect-[3/2] bg-[#0D0D0F] border-b border-[#1F1F22] flex flex-col items-center justify-center p-4 text-center">
-        <ImageOff className="w-6 h-6 text-[#71717A] mb-2" />
-        <p className="text-xs font-medium text-[#A1A1AA]">
+      <div className="w-full aspect-[3/2] bg-raised border-b border-line flex flex-col items-center justify-center p-4 text-center">
+        <ImageOff className="w-6 h-6 text-muted mb-2" />
+        <p className="text-xs font-medium text-secondary">
           Chart PNG not synced to /public/images
         </p>
-        <p className="text-[11px] font-mono text-[#71717A] mt-0.5">{taskId}</p>
+        <p className="text-[11px] font-mono text-muted mt-0.5">{taskId}</p>
       </div>
     );
   }
@@ -45,17 +45,17 @@ function ChartThumbnail({
       type="button"
       onClick={onZoom}
       aria-label={`Inspect chart for ${taskId}`}
-      className="group relative block w-full aspect-[3/2] bg-[#050506] border-b border-[#1F1F22] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
+      className="group relative block w-full aspect-[3/2] bg-canvas border-b border-line overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
     >
       <img
         src={src}
         alt={alt}
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className="w-full h-full object-contain bg-[#09090B]"
+        className="w-full h-full object-contain bg-surface"
       />
-      <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium text-[#FAFAFA] bg-[#000000]/90 border border-[#2E2E33] rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">
-        <ZoomIn className="w-3.5 h-3.5 text-[#FFB84D]" />
+      <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium text-ink bg-canvas/90 border border-line-strong rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">
+        <ZoomIn className="w-3.5 h-3.5 text-accent" />
         Inspect 768×512
       </span>
     </button>
@@ -65,13 +65,13 @@ function ChartThumbnail({
 function categoryTextTone(category: string): string {
   switch (category) {
     case "LANGUAGE_PRIOR_BIAS":
-      return "text-[#FF2E54]";
+      return "text-danger";
     case "MULTI_HOP_LOGIC_ERROR":
-      return "text-[#FFB84D]";
+      return "text-accent";
     case "SPATIAL_CROSSING_ERROR":
-      return "text-[#FF9500]";
+      return "text-accent";
     default:
-      return "text-[#A1A1AA]";
+      return "text-secondary";
   }
 }
 
@@ -145,15 +145,13 @@ export function FailureGalleryTab({
   }
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-1.5 pb-6 border-b border-[#1F1F22]">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-          Diagnostic Failure Gallery
+    <div className="page-enter space-y-6">
+      <div className="space-y-1.5 pb-6 border-b border-line">
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
+          Failure Gallery
         </h1>
-        <p className="text-sm text-[#A1A1AA] max-w-2xl">
-          Inspect real 768×512 Matplotlib chart failures alongside ground truth
-          computed deterministically from source data, model predictions, and
-          raw visual evidence.
+        <p className="text-sm text-secondary max-w-2xl">
+          Inspect the charts models misread and compare their answers with the ground truth.
         </p>
       </div>
 
@@ -165,13 +163,13 @@ export function FailureGalleryTab({
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1 max-w-xl">
-              <h2 className="text-sm font-semibold text-[#FAFAFA]">
-                Metamorphic Costume-Twin Consistency
+              <h2 className="text-sm font-semibold text-ink">
+                Consistency across chart styles
               </h2>
-              <p className="text-xs text-[#A1A1AA] leading-relaxed">
+              <p className="text-xs text-secondary leading-relaxed">
                 Identical mathematical world states restyled between{" "}
-                <span className="font-mono text-[#FAFAFA]">clinical_light</span>{" "}
-                and <span className="font-mono text-[#FAFAFA]">icu_dark</span>{" "}
+                <span className="font-mono text-ink">clinical_light</span>{" "}
+                and <span className="font-mono text-ink">icu_dark</span>{" "}
                 flip model answers ~30% of the time, exposing surface-style
                 fragility.
               </p>
@@ -184,15 +182,15 @@ export function FailureGalleryTab({
                 return (
                   <div
                     key={model.model_id}
-                    className="bg-[#0D0D0F] border border-[#1F1F22] rounded-xl px-4 py-3"
+                    className="bg-raised border border-line rounded-xl px-4 py-3"
                   >
-                    <p className="text-[11px] font-mono text-[#A1A1AA]">
+                    <p className="text-[11px] font-mono text-secondary">
                       {formatShortModelId(model.model_id)}
                     </p>
-                    <p className="mt-1 text-lg font-bold font-mono tabular-nums text-[#FFB84D]">
+                    <p className="mt-1 text-lg font-bold font-mono tabular-nums text-accent">
                       {twin.consistency_pct.toFixed(2)}%
                     </p>
-                    <p className="text-[11px] font-mono tabular-nums text-[#71717A]">
+                    <p className="text-[11px] font-mono tabular-nums text-muted">
                       {twin.consistent_pairs}/{twin.total_pairs} pairs · 95% CI [
                       {low.toFixed(1)}–{high.toFixed(1)}%]
                     </p>
@@ -205,13 +203,13 @@ export function FailureGalleryTab({
       )}
 
       {/* Filter Toolbar */}
-      <section className="bg-[#09090B] border border-[#1F1F22] rounded-2xl p-5">
+      <section className="bg-surface border border-line rounded-2xl p-5">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
             <div>
               <label
                 htmlFor="filter-model"
-                className="block text-xs font-medium text-[#A1A1AA] mb-1.5"
+                className="block text-xs font-medium text-secondary mb-1.5"
               >
                 Model
               </label>
@@ -219,7 +217,7 @@ export function FailureGalleryTab({
                 id="filter-model"
                 value={selectedModel}
                 onChange={(e) => setSelectedModel(e.target.value)}
-                className="w-full h-10 px-3 text-sm bg-[#0A0A0A] border border-[#1F1F22] rounded-xl text-[#FAFAFA] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                className="w-full h-10 px-3 text-sm bg-surface border border-line rounded-xl text-ink focus:outline-none focus:ring-2 focus:ring-accent-strong"
               >
                 <option value="all">All models ({uniqueModels.length})</option>
                 {uniqueModels.map((modelId) => (
@@ -233,7 +231,7 @@ export function FailureGalleryTab({
             <div>
               <label
                 htmlFor="filter-difficulty"
-                className="block text-xs font-medium text-[#A1A1AA] mb-1.5"
+                className="block text-xs font-medium text-secondary mb-1.5"
               >
                 Difficulty
               </label>
@@ -241,7 +239,7 @@ export function FailureGalleryTab({
                 id="filter-difficulty"
                 value={selectedDifficulty}
                 onChange={(e) => setSelectedDifficulty(e.target.value)}
-                className="w-full h-10 px-3 text-sm bg-[#0A0A0A] border border-[#1F1F22] rounded-xl text-[#FAFAFA] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                className="w-full h-10 px-3 text-sm bg-surface border border-line rounded-xl text-ink focus:outline-none focus:ring-2 focus:ring-accent-strong"
               >
                 <option value="all">All difficulties</option>
                 <option value="easy">Easy</option>
@@ -253,7 +251,7 @@ export function FailureGalleryTab({
             <div>
               <label
                 htmlFor="filter-category"
-                className="block text-xs font-medium text-[#A1A1AA] mb-1.5"
+                className="block text-xs font-medium text-secondary mb-1.5"
               >
                 Failure Category
               </label>
@@ -261,7 +259,7 @@ export function FailureGalleryTab({
                 id="filter-category"
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full h-10 px-3 text-sm bg-[#0A0A0A] border border-[#1F1F22] rounded-xl text-[#FAFAFA] focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                className="w-full h-10 px-3 text-sm bg-surface border border-line rounded-xl text-ink focus:outline-none focus:ring-2 focus:ring-accent-strong"
               >
                 <option value="all">
                   All categories ({uniqueCategories.length})
@@ -276,14 +274,14 @@ export function FailureGalleryTab({
           </div>
 
           <div className="flex items-center justify-between lg:justify-end gap-4 pt-1">
-            <span className="text-xs font-mono tabular-nums text-[#71717A] whitespace-nowrap">
+            <span className="text-xs font-mono tabular-nums text-muted whitespace-nowrap">
               Showing {filteredItems.length} of {items.length} failures
             </span>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#FAFAFA] bg-[#141417] hover:bg-[#1F1F22] border border-[#2E2E33] rounded-xl transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-ink bg-raised hover:bg-line border border-line-strong rounded-xl transition-colors whitespace-nowrap"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Reset
@@ -295,18 +293,18 @@ export function FailureGalleryTab({
 
       {/* Gallery Grid */}
       {filteredItems.length === 0 ? (
-        <div className="bg-[#09090B] border border-[#1F1F22] rounded-2xl p-10 text-center">
-          <p className="text-sm font-semibold text-[#FAFAFA]">
+        <div className="bg-surface border border-line rounded-2xl p-10 text-center">
+          <p className="text-sm font-semibold text-ink">
             No failures match the active filter combination
           </p>
-          <p className="text-xs text-[#A1A1AA] mt-1">
+          <p className="text-xs text-secondary mt-1">
             Clear one or more filters to inspect curated diagnostic cases.
           </p>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-4 px-4 py-2 text-xs font-semibold text-[#000000] bg-gradient-to-r from-[#FF6B00] to-[#FFB84D] rounded-xl transition-opacity hover:opacity-90"
+              className="mt-4 px-4 py-2 text-xs font-semibold primary-action rounded-xl transition-opacity hover:opacity-90"
             >
               Reset Filters
             </button>
@@ -319,7 +317,7 @@ export function FailureGalleryTab({
             return (
               <article
                 key={`${item.model_id}-${item.task_id}`}
-                className="bg-[#09090B] border border-[#1F1F22] hover:border-[#2E2E33] rounded-2xl overflow-hidden flex flex-col transition-colors"
+                className="bg-surface border border-line hover:border-line-strong rounded-2xl overflow-hidden flex flex-col transition-colors"
               >
                 <ChartThumbnail
                   src={imgSrc}
@@ -331,8 +329,8 @@ export function FailureGalleryTab({
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                      <div className="flex flex-wrap items-center gap-1.5 text-[#71717A]">
-                        <span className="font-semibold text-[#FAFAFA]">
+                      <div className="flex flex-wrap items-center gap-1.5 text-muted">
+                        <span className="font-semibold text-ink">
                           {formatShortModelId(item.model_id)}
                         </span>
                         <span aria-hidden="true">·</span>
@@ -349,26 +347,26 @@ export function FailureGalleryTab({
                       </span>
                     </div>
 
-                    <p className="text-sm text-[#FAFAFA] leading-relaxed">
+                    <p className="text-sm text-ink leading-relaxed">
                       {item.question}
                     </p>
                   </div>
 
-                  <div className="space-y-3 pt-3 border-t border-[#1F1F22]">
+                  <div className="space-y-3 pt-3 border-t border-line">
                     <div className="grid grid-cols-2 gap-3">
-                      <div className="bg-[#00E599]/[0.06] border border-[#00E599]/25 rounded-xl px-3.5 py-2.5">
-                        <p className="text-[11px] font-medium text-[#00E599]">
+                      <div className="bg-success/[0.06] border border-success/25 rounded-xl px-3.5 py-2.5">
+                        <p className="text-[11px] font-medium text-success">
                           Expected Ground Truth
                         </p>
-                        <p className="mt-0.5 text-base font-bold font-mono tabular-nums text-[#FAFAFA]">
+                        <p className="mt-0.5 text-base font-bold font-mono tabular-nums text-ink">
                           {String(item.expected_answer)}
                         </p>
                       </div>
-                      <div className="bg-[#FF2E54]/[0.07] border border-[#FF2E54]/30 rounded-xl px-3.5 py-2.5">
-                        <p className="text-[11px] font-medium text-[#FF2E54]">
+                      <div className="bg-danger/[0.07] border border-danger/30 rounded-xl px-3.5 py-2.5">
+                        <p className="text-[11px] font-medium text-danger">
                           Model Predicted
                         </p>
-                        <p className="mt-0.5 text-base font-bold font-mono tabular-nums text-[#FAFAFA]">
+                        <p className="mt-0.5 text-base font-bold font-mono tabular-nums text-ink">
                           {item.parsed_answer !== null
                             ? String(item.parsed_answer)
                             : "PARSE_ERROR"}
@@ -378,16 +376,16 @@ export function FailureGalleryTab({
 
                     {item.brief_evidence && (
                       <div>
-                        <p className="text-[11px] font-medium text-[#71717A]">
+                        <p className="text-[11px] font-medium text-muted">
                           Model Brief Evidence
                         </p>
-                        <p className="mt-0.5 text-xs text-[#A1A1AA] leading-relaxed line-clamp-3">
+                        <p className="mt-0.5 text-xs text-secondary leading-relaxed line-clamp-3">
                           &ldquo;{item.brief_evidence}&rdquo;
                         </p>
                       </div>
                     )}
 
-                    <p className="text-[11px] font-mono text-[#71717A]">
+                    <p className="text-[11px] font-mono text-muted">
                       {item.task_id} — {item.diagnostic_note}
                     </p>
                   </div>
@@ -408,18 +406,18 @@ export function FailureGalleryTab({
           onClick={() => setZoomedItem(null)}
         >
           <div
-            className="bg-[#09090B] border border-[#2E2E33] rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl"
+            className="bg-surface border border-line-strong rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-3.5 border-b border-[#1F1F22] flex items-center justify-between gap-4">
-              <div className="text-xs font-mono text-[#A1A1AA] truncate">
-                <span className="text-[#FAFAFA]">{zoomedItem.task_id}</span> ·{" "}
+            <div className="px-5 py-3.5 border-b border-line flex items-center justify-between gap-4">
+              <div className="text-xs font-mono text-secondary truncate">
+                <span className="text-ink">{zoomedItem.task_id}</span> ·{" "}
                 {zoomedItem.model_id} · Expected{" "}
-                <strong className="text-[#00E599]">
+                <strong className="text-success">
                   {String(zoomedItem.expected_answer)}
                 </strong>{" "}
                 vs Predicted{" "}
-                <strong className="text-[#FF2E54]">
+                <strong className="text-danger">
                   {String(zoomedItem.parsed_answer ?? "NULL")}
                 </strong>
               </div>
@@ -427,17 +425,17 @@ export function FailureGalleryTab({
                 type="button"
                 onClick={() => setZoomedItem(null)}
                 aria-label="Close chart preview"
-                className="p-1.5 text-[#A1A1AA] hover:text-[#FAFAFA] rounded-lg hover:bg-[#141417] transition-colors"
+                className="p-1.5 text-secondary hover:text-ink rounded-lg hover:bg-raised transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="p-4 bg-[#000000] flex items-center justify-center">
+            <div className="p-4 bg-canvas flex items-center justify-center">
               <img
                 src={normalizePublicImagePath(zoomedItem.image_relpath)}
                 alt={`Full resolution telemetry chart ${zoomedItem.task_id}`}
                 referrerPolicy="no-referrer"
-                className="w-full max-h-[75vh] object-contain rounded-lg border border-[#1F1F22]"
+                className="w-full max-h-[75vh] object-contain rounded-lg border border-line"
               />
             </div>
           </div>

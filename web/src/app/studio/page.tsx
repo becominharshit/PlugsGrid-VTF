@@ -48,11 +48,11 @@ function StudioInner() {
 
 export default function LiveSeedStudioPage() {
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div className="max-w-[1280px] mx-auto px-5 sm:px-8 xl:px-12 py-8 sm:py-12">
       <Suspense
         fallback={
           <div className="py-12">
-            <PulseMatrixLoader label="Initializing Seed Studio..." compact />
+            <PulseMatrixLoader label="Loading Studio…" compact />
           </div>
         }
       >

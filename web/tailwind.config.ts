@@ -1,54 +1,30 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       fontFamily: {
-        display: ["var(--font-outfit)", "system-ui", "sans-serif"],
-        sans: ["var(--font-geist)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-interface)", "system-ui", "sans-serif"],
+        mono: ["var(--font-code)", "ui-monospace", "monospace"],
       },
       colors: {
-        obsidian: {
-          canvas: "#000000",
-          surface: "#09090B",
-          elevated: "#0D0D0F",
-          input: "#0A0A0A",
-          border: "#1F1F22",
-          borderHover: "#2E2E33",
-        },
-        solar: {
-          amber: "#FF6B00",
-          warm: "#FF9500",
-          gold: "#FFB84D",
-          core: "#FFF3C4",
-          unlit: "#261205",
-          crimson: "#FF2E54",
-          emerald: "#00E599",
-        },
-      },
-      animation: {
-        "border-shimmer": "borderShimmer 5s linear infinite",
-        "text-shimmer": "textShimmer 2.4s linear infinite",
-      },
-      keyframes: {
-        borderShimmer: {
-          "0%": { "--border-angle": "0deg" },
-          "100%": { "--border-angle": "360deg" },
-        },
-        textShimmer: {
-          "0%": { backgroundPosition: "200% 50%" },
-          "100%": { backgroundPosition: "-200% 50%" },
-        },
+        canvas: "rgb(var(--canvas) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        raised: "rgb(var(--raised) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        "line-strong": "rgb(var(--line-strong) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        secondary: "rgb(var(--secondary) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
+        "accent-strong": "rgb(var(--accent-strong) / <alpha-value>)",
+        "accent-soft": "rgb(var(--accent-soft) / <alpha-value>)",
+        success: "rgb(var(--success) / <alpha-value>)",
+        danger: "rgb(var(--danger) / <alpha-value>)",
       },
     },
   },
-  plugins: [],
 };
 
 export default config;

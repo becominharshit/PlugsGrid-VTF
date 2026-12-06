@@ -77,47 +77,41 @@ export default function LoginPage() {
 
   return (
     <div className="relative min-h-[calc(100vh-110px)] flex items-center justify-center px-4 py-12 overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[440px] hero-solar-glow"
-      />
-
-      <div className="relative z-10 w-full max-w-[440px]">
+      <div className="page-enter w-full max-w-[440px]">
         <div className="shining-border-card rounded-2xl p-7 sm:p-8 space-y-6">
           <div className="space-y-3 text-center">
             <div className="flex justify-center">
               <PulseGridLogo />
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#FAFAFA]">
-              {mode === "signin" ? "Sign in to Workspace" : "Create Account"}
+            <h1 className="text-2xl font-bold tracking-tight text-ink">
+              {mode === "signin" ? "Sign in" : "Create an account"}
             </h1>
-            <p className="text-xs text-[#A1A1AA] leading-relaxed">
-              Save deterministic seeds, Human-vs-VLM challenge scores, and RLVR
-              JSONL export packs under private Supabase RLS isolation.
+            <p className="text-xs text-secondary leading-relaxed">
+              Save seeds and challenge results to your workspace.
             </p>
           </div>
 
           {user ? (
             <div className="space-y-4 pt-2 text-center">
-              <div className="bg-[#00E599]/[0.07] border border-[#00E599]/30 rounded-xl p-4 space-y-1">
-                <p className="text-xs text-[#00E599] font-medium">
+              <div className="bg-success/[0.07] border border-success/30 rounded-xl p-4 space-y-1">
+                <p className="text-xs text-success font-medium">
                   Signed in
                 </p>
-                <p className="text-sm font-mono text-[#FAFAFA] break-all">
+                <p className="text-sm font-mono text-ink break-all">
                   {user.email}
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   href="/workspace"
-                  className="flex-1 py-2.5 text-center text-xs font-semibold text-[#000000] bg-gradient-to-r from-[#FF6B00] to-[#FFB84D] rounded-xl"
+                  className="flex-1 py-2.5 text-center text-xs font-semibold primary-action rounded-xl"
                 >
-                  Open My Saved Runs
+                  View saved runs
                 </Link>
                 <button
                   type="button"
                   onClick={() => signOut()}
-                  className="flex-1 py-2.5 text-xs font-semibold text-[#FAFAFA] bg-[#141417] hover:bg-[#1F1F22] border border-[#2E2E33] rounded-xl transition-colors"
+                  className="flex-1 py-2.5 text-xs font-semibold text-ink bg-raised hover:bg-line border border-line-strong rounded-xl transition-colors"
                 >
                   Sign Out
                 </button>
@@ -126,20 +120,16 @@ export default function LoginPage() {
           ) : (
             <>
               {!configured && (
-                <div className="bg-[#FFB84D]/[0.08] border border-[#FFB84D]/30 rounded-xl p-3.5 text-xs text-[#FFB84D] leading-relaxed">
-                  Supabase Auth requires{" "}
-                  <code className="font-mono">NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
-                  <code className="font-mono">
-                    NEXT_PUBLIC_SUPABASE_ANON_KEY
-                  </code>{" "}
-                  in your environment. Public benchmark routes work without sign-in.
+                <div className="bg-accent/[0.08] border border-accent/30 rounded-xl p-3.5 text-xs text-accent leading-relaxed">
+                  Workspace sign-in is unavailable.
                 </div>
               )}
 
               {/* Mode Switcher */}
-              <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#0A0A0A] border border-[#1F1F22] rounded-xl">
+              <div className="grid grid-cols-2 gap-1.5 p-1 bg-surface border border-line rounded-xl">
                 <button
                   type="button"
+                  aria-pressed={mode === "signin"}
                   onClick={() => {
                     setMode("signin");
                     setError(null);
@@ -147,14 +137,15 @@ export default function LoginPage() {
                   }}
                   className={`py-2 text-xs font-semibold rounded-lg transition-colors ${
                     mode === "signin"
-                      ? "bg-[#18120C] text-[#FFF3C4] border border-[#FF6B00]/40"
-                      : "text-[#A1A1AA] hover:text-[#FAFAFA] border border-transparent"
+                      ? "bg-accent-soft text-accent border border-accent-strong/40"
+                      : "text-secondary hover:text-ink border border-transparent"
                   }`}
                 >
                   Sign In
                 </button>
                 <button
                   type="button"
+                  aria-pressed={mode === "signup"}
                   onClick={() => {
                     setMode("signup");
                     setError(null);
@@ -162,8 +153,8 @@ export default function LoginPage() {
                   }}
                   className={`py-2 text-xs font-semibold rounded-lg transition-colors ${
                     mode === "signup"
-                      ? "bg-[#18120C] text-[#FFF3C4] border border-[#FF6B00]/40"
-                      : "text-[#A1A1AA] hover:text-[#FAFAFA] border border-transparent"
+                      ? "bg-accent-soft text-accent border border-accent-strong/40"
+                      : "text-secondary hover:text-ink border border-transparent"
                   }`}
                 >
                   Sign Up
@@ -174,7 +165,7 @@ export default function LoginPage() {
                 type="button"
                 onClick={handleGoogleOAuth}
                 disabled={submitting}
-                className="w-full h-11 px-4 inline-flex items-center justify-center gap-2.5 text-sm font-medium text-[#FAFAFA] bg-[#0D0D0F] hover:bg-[#141417] border border-[#2E2E33] hover:border-[#FF6B00]/45 rounded-xl transition-colors disabled:opacity-60"
+                className="secondary-action w-full h-11 px-4 inline-flex items-center justify-center gap-2.5 text-sm font-medium rounded-xl disabled:opacity-60"
               >
                 <svg
                   className="w-4 h-4"
@@ -189,17 +180,17 @@ export default function LoginPage() {
                 Continue with Google
               </button>
 
-              <div className="flex items-center gap-3 text-[11px] text-[#52525B]">
-                <span className="h-px flex-1 bg-[#1F1F22]" />
+              <div className="flex items-center gap-3 text-[11px] text-muted">
+                <span className="h-px flex-1 bg-line" />
                 <span>or continue with email</span>
-                <span className="h-px flex-1 bg-[#1F1F22]" />
+                <span className="h-px flex-1 bg-line" />
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <label
                     htmlFor="auth-email"
-                    className="block text-xs font-medium text-[#A1A1AA] mb-1.5"
+                    className="block text-xs font-medium text-secondary mb-1.5"
                   >
                     Email Address
                   </label>
@@ -212,7 +203,7 @@ export default function LoginPage() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="researcher@lab.org"
                       required
-                      className="w-full bg-transparent text-sm text-[#FAFAFA] placeholder:text-[#52525B] focus:outline-none"
+                      className="w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none"
                     />
                   </NeonInputBox>
                 </div>
@@ -220,7 +211,7 @@ export default function LoginPage() {
                 <div>
                   <label
                     htmlFor="auth-password"
-                    className="block text-xs font-medium text-[#A1A1AA] mb-1.5"
+                    className="block text-xs font-medium text-secondary mb-1.5"
                   >
                     Password
                   </label>
@@ -236,20 +227,20 @@ export default function LoginPage() {
                       placeholder="Minimum 6 characters"
                       minLength={6}
                       required
-                      className="w-full bg-transparent text-sm text-[#FAFAFA] placeholder:text-[#52525B] focus:outline-none"
+                      className="w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none"
                     />
                   </NeonInputBox>
                 </div>
 
                 {error && (
-                  <div className="bg-[#FF2E54]/[0.08] border border-[#FF2E54]/30 rounded-xl p-3 flex items-start gap-2 text-xs text-[#FFB4C2]">
-                    <AlertCircle className="w-4 h-4 text-[#FF2E54] shrink-0 mt-0.5" />
+                  <div className="bg-danger/[0.08] border border-danger/30 rounded-xl p-3 flex items-start gap-2 text-xs text-[#FFB4C2]">
+                    <AlertCircle className="w-4 h-4 text-danger shrink-0 mt-0.5" />
                     <span>{error}</span>
                   </div>
                 )}
 
                 {notice && (
-                  <div className="bg-[#00E599]/[0.08] border border-[#00E599]/30 rounded-xl p-3 flex items-start gap-2 text-xs text-[#00E599]">
+                  <div className="bg-success/[0.08] border border-success/30 rounded-xl p-3 flex items-start gap-2 text-xs text-success">
                     <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{notice}</span>
                   </div>
@@ -257,30 +248,30 @@ export default function LoginPage() {
 
                 {submitting ? (
                   <div className="flex justify-center py-1">
-                    <PulseMatrixLoader label="Authenticating..." compact />
+                    <PulseMatrixLoader label="Signing in…" compact />
                   </div>
                 ) : (
                   <button
                     type="submit"
-                    className="w-full h-11 text-sm font-semibold text-[#000000] bg-gradient-to-r from-[#FF6B00] via-[#FF9500] to-[#FFB84D] hover:brightness-110 rounded-xl transition-all"
+                    className="w-full h-11 text-sm font-semibold primary-action rounded-xl transition-all"
                   >
                     {mode === "signin" ? "Sign In" : "Create Account"}
                   </button>
                 )}
               </form>
 
-              <p className="text-[11px] text-center text-[#71717A]">
+              <p className="text-[11px] text-center text-muted">
                 By continuing you agree to our{" "}
                 <Link
                   href="/terms"
-                  className="text-[#A1A1AA] hover:text-[#FFB84D] underline"
+                  className="text-secondary hover:text-accent underline"
                 >
                   Terms
                 </Link>{" "}
                 and{" "}
                 <Link
                   href="/privacy"
-                  className="text-[#A1A1AA] hover:text-[#FFB84D] underline"
+                  className="text-secondary hover:text-accent underline"
                 >
                   Privacy Policy
                 </Link>
