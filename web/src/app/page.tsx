@@ -60,10 +60,11 @@ export default function LandingPage() {
           </h1>
 
           <p className="text-base sm:text-lg text-[#A1A1AA] leading-relaxed max-w-2xl">
-            PulseGrid VTF synthesizes bit-exact multi-series clinical and
-            industrial telemetry charts from isolated integer seeds, computes
-            100% mathematical ground truth without LLM-as-a-judge circularity,
-            and exposes sharp perception cliffs across frontier vision models.
+            PulseGrid VTF synthesizes ICU &amp; remote patient-monitoring
+            vital-sign trend charts (normalized multi-channel sensor units)
+            fresh per integer seed, computes ground truth deterministically from
+            source data without LLM-as-a-judge circularity, and exposes sharp
+            perception cliffs across vision models.
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5 pt-1">
@@ -120,8 +121,8 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* 3-Card Architecture Proof */}
-        <section aria-label="Architecture Proof" className="space-y-5">
+        {/* 3-Card Architecture Validation Evidence */}
+        <section aria-label="Architecture Validation Evidence" className="space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <h2 className="text-xl font-bold text-[#FAFAFA]">
@@ -129,14 +130,15 @@ export default function LandingPage() {
               </h2>
               <p className="text-sm text-[#A1A1AA] mt-1">
                 Every chart, label, and failure classification is backed by
-                deterministic math and automated AST mutation proof.
+                deterministic source calculations and automated AST mutation
+                validation evidence.
               </p>
             </div>
             <Link
               href="/validation"
               className="text-xs font-semibold text-[#FFB84D] hover:text-[#FFF3C4] transition-colors whitespace-nowrap"
             >
-              Inspect Full Validation Proof →
+              Inspect Full Validation Evidence →
             </Link>
           </div>
 
@@ -152,12 +154,12 @@ export default function LandingPage() {
                 <p className="text-sm text-[#A1A1AA] leading-relaxed">
                   Zero rendering, network, or LLM SDK imports inside{" "}
                   <code className="font-mono text-[#FAFAFA]">pulsegrid/core</code>.
-                  Strict Pydantic v2 schemas and seed-isolated RNG guarantee
-                  identical outputs across Linux and Windows.
+                  Strict Pydantic v2 schemas and seed-isolated RNG yield
+                  reproducible outputs across Linux and Windows.
                 </p>
               </div>
               <p className="mt-6 pt-4 border-t border-[#1F1F22] text-xs font-mono tabular-nums text-[#00E599]">
-                41/41 pytest · 92% core coverage
+                44/44 pytest · 92% core coverage
               </p>
             </article>
 
@@ -167,7 +169,7 @@ export default function LandingPage() {
                   02. Post-Render Sanity Gate
                 </p>
                 <h3 className="text-lg font-semibold text-[#FAFAFA]">
-                  Bit-Exact Agg Rendering &amp; Twins
+                  Deterministic Agg Rendering &amp; Twins
                 </h3>
                 <p className="text-sm text-[#A1A1AA] leading-relaxed">
                   Headless Matplotlib produces crisp 768×512 PNGs verified for
@@ -185,15 +187,16 @@ export default function LandingPage() {
             <article className="bg-[#09090B] border border-[#1F1F22] hover:border-[#FF6B00]/40 rounded-2xl p-6 flex flex-col justify-between transition-colors">
               <div className="space-y-3">
                 <p className="text-xs font-mono text-[#FF9500]">
-                  03. Anti-Shortcut &amp; Mutation Proof
+                  03. Anti-Shortcut &amp; Mutation Evidence
                 </p>
                 <h3 className="text-lg font-semibold text-[#FAFAFA]">
                   Zero Circular AI Grading
                 </h3>
                 <p className="text-sm text-[#A1A1AA] leading-relaxed">
-                  Blind text-only auditing proves questions cannot be guessed
-                  without pixels ({blindAcc} &lt;= 30% gate), while single-point
-                  AST mutations verify solver and grader boundary precision.
+                  Blind text-only auditing scores below chance and majority
+                  baselines ({blindAcc} &lt;= 30% gate), while single-point AST
+                  mutations provide validation evidence on solver and grader
+                  boundaries.
                 </p>
               </div>
               <p className="mt-6 pt-4 border-t border-[#1F1F22] text-xs font-mono tabular-nums text-[#00E599]">

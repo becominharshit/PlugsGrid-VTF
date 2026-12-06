@@ -16,6 +16,7 @@ from pulsegrid.core.schemas import (
     VLMOutputSchema,
 )
 from pulsegrid.core.solver import solve_world_state
+from pulsegrid.render.sanity_verifier import check_visual_margins
 
 FORBIDDEN_CORE_IMPORTS: frozenset[str] = frozenset(
     {
@@ -626,6 +627,134 @@ def test_grader_counterfactual_peak_legend_suffix_language_prior_bias() -> None:
         assert res.is_correct is False
         assert res.parsed_answer == "Sensor-B"
         assert res.failure_category is FailureCategory.LANGUAGE_PRIOR_BIAS
+
+
+def test_check_visual_margins_curve_crossings() -> None:
+    """Curve crossings visual margin passes at >= 3.0 and fails below 3.0."""
+    ws_pass = _make_world_state(
+        task_id="margin_cross_pass",
+        task_type="curve_crossings",
+        time_labels=["00:00", "01:00", "02:00"],
+        series=[
+            SeriesSpec(
+                name="Sensor-A",
+                values=[10.0, 23.0, 10.0],
+                color_hex="#1a73e8",
+                linestyle="-",
+                marker="o",
+                semantic_label="Thermal-Core",
+            ),
+            SeriesSpec(
+                name="Sensor-B",
+                values=[20.0, 20.0, 20.0],
+                color_hex="#e37400",
+                linestyle="--",
+                marker="s",
+                semantic_label="Pressure-Line",
+            ),
+        ],
+    )
+    res_pass = check_visual_margins(ws_pass)
+    assert res_pass["passed"] is True
+    assert res_pass["min_margin"] == 3.0
+
+    ws_fail = ws_pass.model_copy(
+        update={
+            "series": [
+                ws_pass.series[0].model_copy(update={"values": [10.0, 22.9, 10.0]}),
+                ws_pass.series[1],
+            ]
+        }
+    )
+    res_fail = check_visual_margins(ws_fail)
+    assert res_fail["passed"] is False
+    assert res_fail["min_margin"] == pytest.approx(2.9)
+
+
+def test_check_visual_margins_threshold_breach() -> None:
+    """Threshold breach visual margin passes when both alert and floor distances >= 2.0."""
+    ws_pass = _make_world_state(
+        task_id="margin_thresh_pass",
+        task_type="threshold_breach",
+        time_labels=["00:00", "01:00", "02:00"],
+        alert_threshold=70.0,
+        safe_floor=30.0,
+        series=[
+            SeriesSpec(
+                name="Sensor-A",
+                values=[72.0, 68.0, 75.0],
+                color_hex="#1a73e8",
+                linestyle="-",
+                marker="o",
+                semantic_label="Thermal-Core",
+            ),
+            SeriesSpec(
+                name="Sensor-B",
+                values=[28.0, 32.0, 25.0],
+                color_hex="#e37400",
+                linestyle="--",
+                marker="s",
+                semantic_label="Pressure-Line",
+            ),
+        ],
+    )
+    res_pass = check_visual_margins(ws_pass)
+    assert res_pass["passed"] is True
+    assert res_pass["min_margin"] == 2.0
+
+    ws_fail = ws_pass.model_copy(
+        update={
+            "series": [
+                ws_pass.series[0],
+                ws_pass.series[1].model_copy(update={"values": [28.1, 32.0, 25.0]}),
+            ]
+        }
+    )
+    res_fail = check_visual_margins(ws_fail)
+    assert res_fail["passed"] is False
+    assert res_fail["min_margin"] == pytest.approx(1.9)
+
+
+def test_check_visual_margins_counterfactual_peak() -> None:
+    """Counterfactual peak visual margin passes at top-2 gap >= 2.0 and fails below 2.0."""
+    ws_pass = _make_world_state(
+        task_id="margin_peak_pass",
+        task_type="counterfactual_peak",
+        time_labels=["00:00", "01:00", "02:00"],
+        series=[
+            SeriesSpec(
+                name="Sensor-A",
+                values=[40.0, 82.0, 50.0],
+                color_hex="#1a73e8",
+                linestyle="-",
+                marker="o",
+                semantic_label="Nominal-Steady",
+            ),
+            SeriesSpec(
+                name="Sensor-B",
+                values=[30.0, 80.0, 45.0],
+                color_hex="#d93025",
+                linestyle="--",
+                marker="s",
+                semantic_label="Critical-Alert",
+            ),
+        ],
+    )
+    res_pass = check_visual_margins(ws_pass)
+    assert res_pass["passed"] is True
+    assert res_pass["min_margin"] == 2.0
+
+    ws_fail = ws_pass.model_copy(
+        update={
+            "series": [
+                ws_pass.series[0].model_copy(update={"values": [40.0, 81.5, 50.0]}),
+                ws_pass.series[1],
+            ]
+        }
+    )
+    res_fail = check_visual_margins(ws_fail)
+    assert res_fail["passed"] is False
+    assert res_fail["min_margin"] == pytest.approx(1.5)
 
 
 # ---------------------------------------------------------------------------

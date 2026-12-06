@@ -56,24 +56,24 @@ export function ValidationProofTab({
     <div className="space-y-8">
       <div className="space-y-1.5 pb-6 border-b border-[#1F1F22]">
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-          Validation &amp; Mathematical Proof
+          Validation &amp; Verification Evidence
         </h1>
         <p className="text-sm text-[#A1A1AA] max-w-2xl">
           Automated boundary testing, single-point AST mutation kills, text-only
-          shortcut rejection, and paired statistical significance verifying
+          shortcut rejection, and paired statistical significance supporting
           PulseGrid VTF&apos;s evaluation integrity.
         </p>
       </div>
 
       {/* Verification Gate Strip */}
-      <section aria-label="Automated Verification Proofs">
+      <section aria-label="Automated Verification Evidence">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-[#09090B] border border-[#1F1F22] rounded-xl p-5">
             <p className="text-xs font-medium text-[#71717A]">
               Pytest &amp; Property Suite
             </p>
             <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-[#00E599]">
-              41/41 PASS
+              44/44 PASS
             </p>
             <p className="mt-1.5 text-xs text-[#A1A1AA] font-mono tabular-nums">
               92% line coverage · pulsegrid.core
@@ -113,7 +113,7 @@ export function ValidationProofTab({
             <p className="mt-1.5 text-xs text-[#A1A1AA] font-mono tabular-nums">
               {report.blind_audit
                 ? `${report.blind_audit.total_correct}/${report.blind_audit.total_evaluated} text-only correct`
-                : "Text-only shortcut proof"}
+                : "Text-only shortcut check"}
             </p>
           </div>
 
@@ -122,7 +122,7 @@ export function ValidationProofTab({
               Core Isolation &amp; Fault Gate
             </p>
             <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-[#FF9500]">
-              100% CLEAN
+              0 VIOLATIONS
             </p>
             <p className="mt-1.5 text-xs text-[#A1A1AA]">
               0 SDK/render imports in core/ · fault injection caught
@@ -249,7 +249,7 @@ export function ValidationProofTab({
         )}
       </section>
 
-      {/* Two-Column Proof Split: Blind Audit & Costume-Twin / McNemar */}
+      {/* Two-Column Verification Split: Blind Audit & Costume-Twin / McNemar */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
         <section className="bg-[#09090B] border border-[#1F1F22] rounded-2xl p-6 flex flex-col justify-between">
           <div>
@@ -258,7 +258,8 @@ export function ValidationProofTab({
             </h2>
             <p className="text-xs text-[#A1A1AA] mt-1">
               Evaluated with <code className="font-mono text-[#FAFAFA]">image_path=None</code>{" "}
-              to confirm prompts cannot be solved via textual guessing or priors.
+              to confirm prompts score below chance under text-only guessing or
+              priors.
             </p>
 
             {report.blind_audit ? (
@@ -317,13 +318,13 @@ export function ValidationProofTab({
         <section className="bg-[#09090B] border border-[#1F1F22] rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <h2 className="text-base font-semibold text-[#FAFAFA]">
-              Metamorphic Costume-Twin &amp; McNemar Proof
+              Metamorphic Costume-Twin &amp; McNemar Evidence
             </h2>
             <p className="text-xs text-[#A1A1AA] mt-1">
               Consistency across matched{" "}
               <code className="font-mono text-[#FAFAFA]">clinical_light</code> vs{" "}
               <code className="font-mono text-[#FAFAFA]">icu_dark</code> twin
-              pairs plus exact paired McNemar contingency.
+              pairs plus paired McNemar contingency.
             </p>
 
             <div className="mt-5 space-y-4">
@@ -358,7 +359,7 @@ export function ValidationProofTab({
             {report.pairwise_mcnemar.length > 0 && (
               <div className="mt-6 pt-5 border-t border-[#1F1F22] space-y-3">
                 <h3 className="text-xs font-semibold text-[#A1A1AA]">
-                  Exact Paired McNemar Contingency
+                  Paired McNemar Contingency
                 </h3>
                 {report.pairwise_mcnemar.map((pair) => (
                   <div

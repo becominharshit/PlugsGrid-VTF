@@ -14,7 +14,7 @@ export default function ValidationProofPage() {
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       {loading ? (
-        <ReportLoadingSkeleton label="Loading mutation & blind audit proof..." />
+        <ReportLoadingSkeleton label="Loading mutation & blind audit evidence..." />
       ) : error || !report ? (
         <ReportErrorPanel
           message={error ?? "Could not load /data/report.json."}

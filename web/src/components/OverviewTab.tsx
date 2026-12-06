@@ -152,8 +152,9 @@ export function OverviewTab({ report }: OverviewTabProps) {
             Benchmark Overview
           </h1>
           <p className="text-sm text-[#A1A1AA] max-w-2xl">
-            Multi-VLM diagnostic evaluation across {report.dataset_summary.total_passed} verified
-            deterministic telemetry tasks with exact mathematical grading and zero LLM-as-judge circularity.
+            Multi-VLM diagnostic evaluation across {report.dataset_summary.total_passed}{" "}
+            ICU vital-sign trend tasks (normalized sensor units) with deterministic
+            grading computed from source data and zero LLM-as-judge circularity.
           </p>
         </div>
 

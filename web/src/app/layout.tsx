@@ -29,7 +29,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "PulseGrid VTF — Deterministic Visual Task Factory",
   description:
-    "True-Black Solar-Neon diagnostic studio for deterministic multi-series telemetry VLM evaluation, AST mutation proof, and live seed synthesis.",
+    "True-Black Solar-Neon diagnostic studio for multi-channel ICU vital-sign trend chart VLM evaluation (normalized units), AST mutation validation evidence, and live seed synthesis.",
 };
 
 export default function RootLayout({

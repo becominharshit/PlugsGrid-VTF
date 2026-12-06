@@ -29,7 +29,7 @@ const PRIMARY_NAV = [
   { href: "/", label: "Overview", icon: Home },
   { href: "/lab", label: "Benchmark Lab", icon: Activity },
   { href: "/gallery", label: "Failure Gallery", icon: Images },
-  { href: "/validation", label: "Validation & Proof", icon: ShieldCheck },
+  { href: "/validation", label: "Validation & Evidence", icon: ShieldCheck },
   { href: "/studio", label: "Live Seed Studio", icon: FlaskConical },
   { href: "/workspace", label: "My Saved Runs", icon: BookmarkCheck },
 ] as const;

@@ -19,15 +19,15 @@ export default function PrivacyPage() {
       <div className="space-y-6">
         <section className="bg-[#09090B] border border-[#1F1F22] rounded-2xl p-6 space-y-2.5">
           <h2 className="text-base font-semibold text-[#FAFAFA]">
-            1. 100% Synthetic, Zero-PII Dataset Guarantee
+            1. Synthetic, Zero-PII ICU Vital-Sign Dataset
           </h2>
           <p className="text-sm text-[#A1A1AA] leading-relaxed">
-            Every telemetry chart, sensor label, timestamp, and threshold inside
-            PulseGrid VTF is synthetically generated from deterministic integer
-            seeds using isolated pseudo-random number generators. No real
-            patient vitals, clinical records, proprietary industrial telemetry,
-            or personally identifiable information (PII) ever exist in the
-            dataset or evaluation artifacts.
+            Every vital-sign trend chart (normalized sensor units), channel
+            label, timestamp, and threshold inside PulseGrid VTF is
+            synthetically generated fresh per integer seed using isolated
+            pseudo-random number generators. No real patient vitals, clinical
+            records, or personally identifiable information (PII) ever exist in
+            the dataset or evaluation artifacts.
           </p>
         </section>
 

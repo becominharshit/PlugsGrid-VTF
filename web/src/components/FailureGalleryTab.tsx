@@ -151,8 +151,9 @@ export function FailureGalleryTab({
           Diagnostic Failure Gallery
         </h1>
         <p className="text-sm text-[#A1A1AA] max-w-2xl">
-          Inspect real 768×512 Matplotlib chart failures alongside exact
-          mathematical ground truth, model predictions, and raw visual evidence.
+          Inspect real 768×512 Matplotlib chart failures alongside ground truth
+          computed deterministically from source data, model predictions, and
+          raw visual evidence.
         </p>
       </div>
 

@@ -243,9 +243,9 @@ export function LiveSeedStudioTab({
             Live Seed Studio &amp; Human-vs-VLM Challenge
           </h1>
           <p className="text-sm text-[#A1A1AA] max-w-2xl">
-            Synthesize a fresh 768×512 chart from any integer seed. Ground truth
-            stays locked until you submit your visual guess or reveal the exact
-            mathematical proof.
+            Synthesize a fresh 768×512 ICU vital-sign trend chart (normalized
+            units) from any integer seed. Ground truth stays hidden until you
+            submit your visual guess or reveal the deterministic solution.
           </p>
         </div>
 
@@ -269,7 +269,7 @@ export function LiveSeedStudioTab({
           </h2>
           <p className="text-xs text-[#A1A1AA] mt-1 leading-relaxed">
             Every output depends solely on (seed, task type, difficulty, theme)
-            with isolated RNG and bit-exact Agg PNG rendering.
+            with isolated RNG and deterministic Agg PNG rendering.
           </p>
 
           <form onSubmit={handleGenerate} className="mt-5 space-y-5">
@@ -438,7 +438,7 @@ export function LiveSeedStudioTab({
           </form>
         </section>
 
-        {/* Right: Rendered Chart, Challenge Mode & Proof Inspector */}
+        {/* Right: Rendered Chart, Challenge Mode & Ground-Truth Inspector */}
         <section className="bg-[#09090B] border border-[#1F1F22] rounded-2xl p-6 min-h-[520px]">
           {loading && !result ? (
             <div className="h-full min-h-[440px] flex flex-col items-center justify-center gap-4 text-center">
@@ -466,7 +466,7 @@ export function LiveSeedStudioTab({
                 </p>
                 <p className="text-xs text-[#A1A1AA]">
                   All static pages (Benchmark Lab, Failure Gallery, Validation
-                  &amp; Proof) remain 100% instant from Vercel static assets.
+                  &amp; Evidence) load instantaneously from Vercel static assets.
                 </p>
               </div>
             </div>
@@ -483,7 +483,7 @@ export function LiveSeedStudioTab({
                     Generate &amp; Challenge
                   </span>
                   . Solve the telemetry question by eye before revealing the
-                  exact mathematical ground truth.
+                  deterministic ground truth.
                 </p>
               </div>
             </div>
@@ -600,7 +600,7 @@ export function LiveSeedStudioTab({
                   <div className="pt-3 border-t border-[#1F1F22] space-y-3">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="text-xs font-medium text-[#A1A1AA]">
-                        Exact Mathematical Ground Truth
+                        Deterministic Ground Truth
                       </span>
                       <span className="text-xl font-bold font-mono tabular-nums text-[#00E599]">
                         {String(result.ground_truth.exact_answer)}

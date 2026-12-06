@@ -8,6 +8,8 @@ import numpy as np
 from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel, ConfigDict, Field
 
+from pulsegrid.core.schemas import TelemetryWorldState
+
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
@@ -313,3 +315,64 @@ def verify_png_sanity(
         checks=checks,
         failure_reasons=failure_reasons,
     )
+
+
+def check_visual_margins(
+    ws: TelemetryWorldState,
+    min_crossing_delta: float = 3.0,
+    min_threshold_margin: float = 2.0,
+    min_peak_margin: float = 2.0,
+) -> dict[str, object]:
+    """Verify minimum vertical separation margins across all 3 telemetry task traps."""
+    if ws.task_type == "curve_crossings":
+        idx_a, idx_b = ws.target_indices
+        deltas = [
+            abs(val_a - val_b)
+            for val_a, val_b in zip(ws.series[idx_a].values, ws.series[idx_b].values)
+        ]
+        min_margin = round(min(deltas), 6)
+        required_margin = float(min_crossing_delta)
+        passed = min_margin >= required_margin
+        details: dict[str, object] = {
+            "target_series": [ws.series[idx_a].name, ws.series[idx_b].name],
+            "min_crossing_delta": min_margin,
+        }
+    elif ws.task_type == "threshold_breach":
+        idx_a, idx_b = ws.target_indices
+        min_alert = round(
+            min(abs(val - ws.alert_threshold) for val in ws.series[idx_a].values),
+            6,
+        )
+        min_floor = round(
+            min(abs(val - ws.safe_floor) for val in ws.series[idx_b].values),
+            6,
+        )
+        min_margin = min(min_alert, min_floor)
+        required_margin = float(min_threshold_margin)
+        passed = min_margin >= required_margin
+        details = {
+            "target_series": [ws.series[idx_a].name, ws.series[idx_b].name],
+            "min_alert_margin": min_alert,
+            "min_floor_margin": min_floor,
+        }
+    elif ws.task_type == "counterfactual_peak":
+        peaks = sorted((max(spec.values) for spec in ws.series), reverse=True)
+        top_peak = round(float(peaks[0]), 6)
+        second_peak = round(float(peaks[1]), 6)
+        min_margin = round(top_peak - second_peak, 6)
+        required_margin = float(min_peak_margin)
+        passed = min_margin >= required_margin
+        details = {
+            "top_peak": top_peak,
+            "second_peak": second_peak,
+        }
+    else:
+        raise ValueError(f"Unsupported task_type for visual margin check: {ws.task_type}")
+
+    return {
+        "passed": bool(passed),
+        "task_type": ws.task_type,
+        "min_margin": float(min_margin),
+        "required_margin": float(required_margin),
+        "details": details,
+    }

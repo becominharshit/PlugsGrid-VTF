@@ -41,7 +41,7 @@ export default function TermsPage() {
             packs may be used for vision-language model evaluation, academic
             reproducibility, and post-training verification research. Outputs
             are provided strictly for research and diagnostic engineering—never
-            for live clinical diagnosis or industrial safety control.
+            for live clinical diagnosis or bedside patient monitoring.
           </p>
         </section>
 
