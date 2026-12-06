@@ -15,5 +15,3 @@ services:
         value: "1"
       - key: ALLOWED_ORIGINS
         sync: false
-      - key: ALLOWED_ORIGINS
-        sync: false

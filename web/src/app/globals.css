@@ -9,6 +9,9 @@
 }
 
 :root {
+  --font-outfit: "Outfit";
+  --font-geist: "Geist";
+  --font-jetbrains-mono: "JetBrains Mono";
   --pg-canvas: #000000;
   --pg-surface: #09090B;
   --pg-elevated: #0D0D0F;

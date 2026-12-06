@@ -119,7 +119,6 @@ generate_rate_limiter = SlidingWindowRateLimiter(
     max_requests=GENERATE_RATE_LIMIT_MAX_REQUESTS,
     window_seconds=GENERATE_RATE_LIMIT_WINDOW_SECONDS,
 )
-_RENDER_LOCK = Lock()
 
 app = FastAPI(
     title="PulseGrid VTF API",
