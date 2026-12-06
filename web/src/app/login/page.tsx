@@ -194,7 +194,7 @@ export default function LoginPage() {
                   >
                     Email Address
                   </label>
-                  <NeonInputBox active={submitting}>
+                  <NeonInputBox active={submitting} hideIdleWave>
                     <input
                       id="auth-email"
                       type="email"
@@ -215,7 +215,7 @@ export default function LoginPage() {
                   >
                     Password
                   </label>
-                  <NeonInputBox active={submitting}>
+                  <NeonInputBox active={submitting} hideIdleWave>
                     <input
                       id="auth-password"
                       type="password"

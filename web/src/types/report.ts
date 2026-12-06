@@ -61,6 +61,49 @@ export interface MutationReportFile extends MutationAuditSummary {
   mutants?: MutantOutcomeDetail[];
 }
 
+export interface VisualMarginSlice {
+  total: number;
+  passed: number;
+  failed: number;
+  pass_rate_pct: number;
+  min_observed_margin?: number | null;
+}
+
+export interface BaselineTaskMetrics {
+  total: number;
+  theoretical_random_chance_pct: number;
+  majority_class_answer: string;
+  majority_class_count: number;
+  majority_class_pct: number;
+  blind_audit_pct: number;
+}
+
+export interface OverallBaselineComparison {
+  total_tasks: number;
+  theoretical_random_chance_pct: number;
+  majority_class_correct: number;
+  majority_class_pct: number;
+  blind_audit_model_id: string;
+  blind_audit_evaluated: number;
+  blind_audit_correct: number;
+  blind_audit_pct: number;
+  blind_parse_error_rate_pct: number;
+  blind_below_chance: boolean;
+  blind_below_majority: boolean;
+}
+
+export interface RigorAuditReport {
+  generated_at_utc?: string;
+  visual_margin_audit: {
+    overall: VisualMarginSlice;
+    by_task_type: Record<string, VisualMarginSlice>;
+  };
+  baselines_vs_blind_audit: {
+    overall: OverallBaselineComparison;
+    by_task_type: Record<string, BaselineTaskMetrics>;
+  };
+}
+
 export interface StratifiedMetric {
   correct: number;
   total: number;

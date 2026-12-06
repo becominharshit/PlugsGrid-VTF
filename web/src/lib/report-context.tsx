@@ -8,11 +8,16 @@ import {
   useMemo,
   useState,
 } from "react";
-import type { BenchmarkReport, MutationReportFile } from "@/types/report";
+import type {
+  BenchmarkReport,
+  MutationReportFile,
+  RigorAuditReport,
+} from "@/types/report";
 
 interface ReportContextValue {
   report: BenchmarkReport | null;
   mutationReport: MutationReportFile | null;
+  rigorAudit: RigorAuditReport | null;
   loading: boolean;
   error: string | null;
   reload: () => void;
@@ -24,6 +29,7 @@ export function ReportProvider({ children }: { children: React.ReactNode }) {
   const [report, setReport] = useState<BenchmarkReport | null>(null);
   const [mutationReport, setMutationReport] =
     useState<MutationReportFile | null>(null);
+  const [rigorAudit, setRigorAudit] = useState<RigorAuditReport | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [tick, setTick] = useState<number>(0);
@@ -62,9 +68,22 @@ export function ReportProvider({ children }: { children: React.ReactNode }) {
           mutationJson = null;
         }
 
+        let rigorJson: RigorAuditReport | null = null;
+        try {
+          const rigorRes = await fetch("/data/rigor_audit.json", {
+            cache: "no-store",
+          });
+          if (rigorRes.ok) {
+            rigorJson = (await rigorRes.json()) as RigorAuditReport;
+          }
+        } catch {
+          rigorJson = null;
+        }
+
         if (!cancelled) {
           setReport(reportJson);
           setMutationReport(mutationJson);
+          setRigorAudit(rigorJson);
         }
       } catch (err) {
         if (!cancelled) {
@@ -91,11 +110,12 @@ export function ReportProvider({ children }: { children: React.ReactNode }) {
     () => ({
       report,
       mutationReport,
+      rigorAudit,
       loading,
       error,
       reload,
     }),
-    [report, mutationReport, loading, error, reload]
+    [report, mutationReport, rigorAudit, loading, error, reload]
   );
 
   return (

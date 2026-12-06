@@ -66,6 +66,7 @@ def sync_web_assets(repo_root: Path) -> dict[str, object]:
     dataset_manifest_path = artifacts_dir / "dataset" / "manifest.json"
     report_src = artifacts_dir / "report.json"
     mutation_src = artifacts_dir / "validation" / "mutation_report.json"
+    rigor_src = artifacts_dir / "validation" / "rigor_audit.json"
 
     web_public_dir = repo_root / "web" / "public"
     web_data_dir = web_public_dir / "data"
@@ -86,6 +87,11 @@ def sync_web_assets(repo_root: Path) -> dict[str, object]:
     if mutation_src.is_file():
         shutil.copy2(mutation_src, web_data_dir / "mutation_report.json")
         mutation_copied = True
+
+    rigor_copied = False
+    if rigor_src.is_file():
+        shutil.copy2(rigor_src, web_data_dir / "rigor_audit.json")
+        rigor_copied = True
 
     copied_images: set[str] = set()
     missing_images: list[str] = []
@@ -129,6 +135,7 @@ def sync_web_assets(repo_root: Path) -> dict[str, object]:
     summary: dict[str, object] = {
         "report_copied": True,
         "mutation_report_copied": mutation_copied,
+        "rigor_audit_copied": rigor_copied,
         "gallery_and_sample_images_copied": len(copied_images),
         "representative_samples_selected": len(sample_entries),
         "missing_images": sorted(set(missing_images)),
@@ -157,6 +164,7 @@ def main() -> int:
     print(
         f"Synced web assets: report={summary['report_copied']}, "
         f"mutation_report={summary['mutation_report_copied']}, "
+        f"rigor_audit={summary['rigor_audit_copied']}, "
         f"images_copied={summary['gallery_and_sample_images_copied']} "
         f"(samples={summary['representative_samples_selected']}), "
         f"missing={len(summary['missing_images'])}."

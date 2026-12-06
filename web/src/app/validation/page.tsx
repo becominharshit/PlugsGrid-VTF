@@ -8,7 +8,7 @@ import {
 } from "@/components/ReportStateFrame";
 
 export default function ValidationProofPage() {
-  const { report, mutationReport, loading, error, reload } =
+  const { report, mutationReport, rigorAudit, loading, error, reload } =
     useBenchmarkReport();
 
   return (
@@ -21,7 +21,11 @@ export default function ValidationProofPage() {
           onRetry={reload}
         />
       ) : (
-        <ValidationProofTab report={report} mutationReport={mutationReport} />
+        <ValidationProofTab
+          report={report}
+          mutationReport={mutationReport}
+          rigorAudit={rigorAudit}
+        />
       )}
     </div>
   );

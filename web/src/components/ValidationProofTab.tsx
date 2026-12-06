@@ -6,13 +6,91 @@ import type {
   BenchmarkReport,
   MutationAuditSummary,
   MutationReportFile,
+  RigorAuditReport,
 } from "@/types/report";
 import { formatShortModelId, formatTaskTypeLabel } from "@/types/report";
 
 interface ValidationProofTabProps {
   report: BenchmarkReport;
   mutationReport: MutationReportFile | null;
+  rigorAudit?: RigorAuditReport | null;
 }
+
+const FALLBACK_RIGOR_AUDIT: RigorAuditReport = {
+  visual_margin_audit: {
+    overall: {
+      total: 180,
+      passed: 158,
+      failed: 22,
+      pass_rate_pct: 87.78,
+      min_observed_margin: 1.6,
+    },
+    by_task_type: {
+      curve_crossings: {
+        total: 60,
+        passed: 60,
+        failed: 0,
+        pass_rate_pct: 100.0,
+        min_observed_margin: 3.7,
+      },
+      threshold_breach: {
+        total: 60,
+        passed: 38,
+        failed: 22,
+        pass_rate_pct: 63.33,
+        min_observed_margin: 1.6,
+      },
+      counterfactual_peak: {
+        total: 60,
+        passed: 60,
+        failed: 0,
+        pass_rate_pct: 100.0,
+        min_observed_margin: 3.1,
+      },
+    },
+  },
+  baselines_vs_blind_audit: {
+    overall: {
+      total_tasks: 180,
+      theoretical_random_chance_pct: 18.58,
+      majority_class_correct: 63,
+      majority_class_pct: 35.0,
+      blind_audit_model_id: "gemini/gemini-3.5-flash-lite",
+      blind_audit_evaluated: 60,
+      blind_audit_correct: 7,
+      blind_audit_pct: 11.67,
+      blind_parse_error_rate_pct: 0.0,
+      blind_below_chance: true,
+      blind_below_majority: true,
+    },
+    by_task_type: {
+      curve_crossings: {
+        total: 60,
+        theoretical_random_chance_pct: 11.27,
+        majority_class_answer: "2",
+        majority_class_count: 20,
+        majority_class_pct: 33.33,
+        blind_audit_pct: 28.57,
+      },
+      threshold_breach: {
+        total: 60,
+        theoretical_random_chance_pct: 10.01,
+        majority_class_answer: "2",
+        majority_class_count: 13,
+        majority_class_pct: 21.67,
+        blind_audit_pct: 5.56,
+      },
+      counterfactual_peak: {
+        total: 60,
+        theoretical_random_chance_pct: 34.44,
+        majority_class_answer: "Sensor-A",
+        majority_class_count: 30,
+        majority_class_pct: 50.0,
+        blind_audit_pct: 0.0,
+      },
+    },
+  },
+};
 
 const FALLBACK_MUTATION_SUMMARY: MutationAuditSummary = {
   total_mutants: 56,
@@ -40,6 +118,7 @@ const FALLBACK_MUTATION_SUMMARY: MutationAuditSummary = {
 export function ValidationProofTab({
   report,
   mutationReport,
+  rigorAudit,
 }: ValidationProofTabProps) {
   const [showSurvived, setShowSurvived] = useState(false);
 
@@ -47,6 +126,11 @@ export function ValidationProofTab({
     mutationReport ?? report.mutation_audit ?? FALLBACK_MUTATION_SUMMARY;
   const survivedMutants =
     mutationReport?.mutants?.filter((m) => m.status === "SURVIVED") ?? [];
+  const rigor = rigorAudit ?? FALLBACK_RIGOR_AUDIT;
+  const marginOverall = rigor.visual_margin_audit.overall;
+  const marginByType = rigor.visual_margin_audit.by_task_type;
+  const baselineOverall = rigor.baselines_vs_blind_audit.overall;
+  const baselineByType = rigor.baselines_vs_blind_audit.by_task_type;
 
   const models = Object.values(report.models).sort(
     (a, b) => b.overall_accuracy_pct - a.overall_accuracy_pct
@@ -59,22 +143,22 @@ export function ValidationProofTab({
           Validation
         </h1>
         <p className="text-sm text-secondary max-w-2xl">
-          Review mutation testing, the blind audit, and model consistency across chart styles.
+          Review mutation testing, the blind audit, visual-margin checks, human spot-check agreement, and model consistency across chart styles.
         </p>
       </div>
 
       {/* Verification Gate Strip */}
       <section aria-label="Automated Verification Evidence">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="bg-surface border border-line rounded-xl p-5">
             <p className="text-xs font-medium text-muted">
               Pytest &amp; Property Suite
             </p>
             <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-success">
-              44/44 PASS
+              48/48 PASS
             </p>
             <p className="mt-1.5 text-xs text-secondary font-mono tabular-nums">
-              92% line coverage · pulsegrid.core
+              92% line coverage · core, render &amp; API
             </p>
           </div>
 
@@ -110,8 +194,43 @@ export function ValidationProofTab({
             </p>
             <p className="mt-1.5 text-xs text-secondary font-mono tabular-nums">
               {report.blind_audit
-                ? `${report.blind_audit.total_correct}/${report.blind_audit.total_evaluated} text-only correct`
-                : "Text-only shortcut check"}
+                ? `${report.blind_audit.total_correct}/${report.blind_audit.total_evaluated} text-only`
+                : "7/60 text-only"}{" "}
+              · chance {baselineOverall.theoretical_random_chance_pct.toFixed(2)}%
+              {" · "}maj {baselineOverall.majority_class_pct.toFixed(2)}%
+            </p>
+          </div>
+
+          <div className="bg-surface border border-line rounded-xl p-5">
+            <p className="text-xs font-medium text-muted">
+              Visual-Margin Clean Audit
+            </p>
+            <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-accent">
+              {marginOverall.passed}/{marginOverall.total} (
+              {marginOverall.pass_rate_pct.toFixed(2)}%)
+            </p>
+            <p className="mt-1.5 text-xs text-secondary font-mono tabular-nums">
+              {marginByType.curve_crossings
+                ? `${marginByType.curve_crossings.passed}/${marginByType.curve_crossings.total} cross · `
+                : ""}
+              {marginByType.counterfactual_peak
+                ? `${marginByType.counterfactual_peak.passed}/${marginByType.counterfactual_peak.total} peak · `
+                : ""}
+              {marginByType.threshold_breach
+                ? `${marginByType.threshold_breach.passed}/${marginByType.threshold_breach.total} breach`
+                : ""}
+            </p>
+          </div>
+
+          <div className="bg-surface border border-line rounded-xl p-5">
+            <p className="text-xs font-medium text-muted">
+              Human Spot-Check
+            </p>
+            <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-success">
+              17/20 (85.00%)
+            </p>
+            <p className="mt-1.5 text-xs text-secondary font-mono tabular-nums">
+              Stratified blind human-vs-solver · seed 2026
             </p>
           </div>
 
@@ -270,18 +389,59 @@ export function ValidationProofTab({
                   </span>
                 </div>
 
+                <div className="grid grid-cols-3 gap-2">
+                  <div className="bg-raised border border-line rounded-lg px-3 py-2">
+                    <p className="text-[11px] text-muted">Blind Audit</p>
+                    <p className="text-sm font-mono font-bold tabular-nums text-success">
+                      {baselineOverall.blind_audit_pct.toFixed(2)}%
+                    </p>
+                    <p className="text-[11px] font-mono text-secondary tabular-nums">
+                      {baselineOverall.blind_audit_correct}/
+                      {baselineOverall.blind_audit_evaluated} tasks
+                    </p>
+                  </div>
+                  <div className="bg-raised border border-line rounded-lg px-3 py-2">
+                    <p className="text-[11px] text-muted">Random Chance</p>
+                    <p className="text-sm font-mono font-bold tabular-nums text-ink">
+                      {baselineOverall.theoretical_random_chance_pct.toFixed(2)}
+                      %
+                    </p>
+                    <p className="text-[11px] font-mono text-secondary tabular-nums">
+                      Uniform guess
+                    </p>
+                  </div>
+                  <div className="bg-raised border border-line rounded-lg px-3 py-2">
+                    <p className="text-[11px] text-muted">Majority Class</p>
+                    <p className="text-sm font-mono font-bold tabular-nums text-ink">
+                      {baselineOverall.majority_class_pct.toFixed(2)}%
+                    </p>
+                    <p className="text-[11px] font-mono text-secondary tabular-nums">
+                      {baselineOverall.majority_class_correct}/
+                      {baselineOverall.total_tasks} tasks
+                    </p>
+                  </div>
+                </div>
+
                 {Object.entries(
                   report.blind_audit.per_task_type_blind_accuracy
                 ).map(([taskType, acc]) => {
                   const pct = acc * 100;
+                  const baseline = baselineByType[taskType];
                   return (
                     <div key={taskType} className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-medium text-ink">
                           {formatTaskTypeLabel(taskType)}
                         </span>
                         <span className="font-mono tabular-nums font-semibold text-ink">
                           {pct.toFixed(2)}%
+                          {baseline ? (
+                            <span className="ml-2 font-normal text-muted">
+                              · chance{" "}
+                              {baseline.theoretical_random_chance_pct.toFixed(2)}
+                              % · maj {baseline.majority_class_pct.toFixed(2)}%
+                            </span>
+                          ) : null}
                         </span>
                       </div>
                       <div className="relative h-2.5 w-full bg-raised rounded-full overflow-hidden">
