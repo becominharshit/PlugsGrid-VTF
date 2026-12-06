@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Geist, JetBrains_Mono, Outfit } from "next/font/google";
 import "./globals.css";
+import { AuthProvider } from "@/lib/auth-context";
+import { ReportProvider } from "@/lib/report-context";
+import { AppShell } from "@/components/AppShell";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-plus-jakarta",
+  weight: ["500", "600", "700"],
+  variable: "--font-outfit",
+  display: "swap",
+});
+
+const geist = Geist({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -17,9 +27,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PulseGrid VTF — Visual Task Factory & VLM Diagnostic Lab",
+  title: "PulseGrid VTF — Deterministic Visual Task Factory",
   description:
-    "Deterministic Visual Task Factory, statistical VLM evaluation dashboard, AST mutation proof, and live telemetry seed studio.",
+    "True-Black Solar-Neon diagnostic studio for deterministic multi-series telemetry VLM evaluation, AST mutation proof, and live seed synthesis.",
 };
 
 export default function RootLayout({
@@ -30,10 +40,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${outfit.variable} ${geist.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#F8FAFC] text-[#0F172A] font-sans antialiased selection:bg-sky-100 selection:text-sky-900">
-        {children}
+      <body className="min-h-screen bg-[#000000] text-[#FAFAFA] font-sans antialiased selection:bg-[#FF6B00]/30 selection:text-[#FFF3C4]">
+        <AuthProvider>
+          <ReportProvider>
+            <AppShell>{children}</AppShell>
+          </ReportProvider>
+        </AuthProvider>
       </body>
     </html>
   );

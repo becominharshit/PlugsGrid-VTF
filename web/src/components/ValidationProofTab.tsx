@@ -54,43 +54,54 @@ export function ValidationProofTab({
 
   return (
     <div className="space-y-8">
+      <div className="space-y-1.5 pb-6 border-b border-[#1F1F22]">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#FAFAFA]">
+          Validation &amp; Mathematical Proof
+        </h1>
+        <p className="text-sm text-[#A1A1AA] max-w-2xl">
+          Automated boundary testing, single-point AST mutation kills, text-only
+          shortcut rejection, and paired statistical significance verifying
+          PulseGrid VTF&apos;s evaluation integrity.
+        </p>
+      </div>
+
       {/* Verification Gate Strip */}
       <section aria-label="Automated Verification Proofs">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-5">
-            <p className="text-xs font-medium text-slate-500">
+          <div className="bg-[#09090B] border border-[#1F1F22] rounded-xl p-5">
+            <p className="text-xs font-medium text-[#71717A]">
               Pytest &amp; Property Suite
             </p>
-            <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-emerald-700">
+            <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-[#00E599]">
               41/41 PASS
             </p>
-            <p className="mt-1.5 text-xs text-slate-500 font-mono tabular-nums">
+            <p className="mt-1.5 text-xs text-[#A1A1AA] font-mono tabular-nums">
               92% line coverage · pulsegrid.core
             </p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-5">
-            <p className="text-xs font-medium text-slate-500">
+          <div className="shining-border-card shining-border-subtle rounded-xl p-5">
+            <p className="text-xs font-medium text-[#71717A]">
               AST Mutation Score
             </p>
-            <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-900">
+            <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-[#FFB84D]">
               {mutationSummary.mutation_score_pct.toFixed(2)}%
             </p>
-            <p className="mt-1.5 text-xs text-slate-500 font-mono tabular-nums">
+            <p className="mt-1.5 text-xs text-[#A1A1AA] font-mono tabular-nums">
               {mutationSummary.killed}/{mutationSummary.total_mutants} killed ·{" "}
               {mutationSummary.survived} survived
             </p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-5">
-            <p className="text-xs font-medium text-slate-500">
+          <div className="bg-[#09090B] border border-[#1F1F22] rounded-xl p-5">
+            <p className="text-xs font-medium text-[#71717A]">
               Blind Shortcut Gate (&lt;= 30%)
             </p>
             <p
               className={`mt-2 text-2xl font-bold font-mono tabular-nums ${
                 report.blind_audit?.shortcut_gate_passed !== false
-                  ? "text-emerald-700"
-                  : "text-[#DC2626]"
+                  ? "text-[#00E599]"
+                  : "text-[#FF2E54]"
               }`}
             >
               {report.blind_audit
@@ -99,21 +110,21 @@ export function ValidationProofTab({
                   }`
                 : "11.67% PASS"}
             </p>
-            <p className="mt-1.5 text-xs text-slate-500 font-mono tabular-nums">
+            <p className="mt-1.5 text-xs text-[#A1A1AA] font-mono tabular-nums">
               {report.blind_audit
                 ? `${report.blind_audit.total_correct}/${report.blind_audit.total_evaluated} text-only correct`
                 : "Text-only shortcut proof"}
             </p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-5">
-            <p className="text-xs font-medium text-slate-500">
+          <div className="bg-[#09090B] border border-[#1F1F22] rounded-xl p-5">
+            <p className="text-xs font-medium text-[#71717A]">
               Core Isolation &amp; Fault Gate
             </p>
-            <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-[#0284C7]">
+            <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-[#FF9500]">
               100% CLEAN
             </p>
-            <p className="mt-1.5 text-xs text-slate-500">
+            <p className="mt-1.5 text-xs text-[#A1A1AA]">
               0 SDK/render imports in core/ · fault injection caught
             </p>
           </div>
@@ -121,22 +132,22 @@ export function ValidationProofTab({
       </section>
 
       {/* AST Mutation Audit Table */}
-      <section className="bg-white border border-slate-200 rounded-xl p-6">
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b border-slate-100">
+      <section className="shining-border-card shining-border-subtle rounded-2xl p-6">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b border-[#1F1F22]">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-[#FAFAFA]">
               AST Single-Point Mutation Audit
             </h2>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-[#A1A1AA] mt-1">
               Deterministic operator &amp; boundary mutations (&lt; ↔ &lt;=, &gt;
               ↔ &gt;=, == ↔ !=, and ↔ or, + ↔ -, 0 ↔ 1) verified against{" "}
-              <code className="font-mono text-slate-700">
+              <code className="font-mono text-[#FFB84D]">
                 tests/test_core_boundaries.py
               </code>
               .
             </p>
           </div>
-          <span className="text-xs font-mono tabular-nums text-slate-600 font-semibold">
+          <span className="text-xs font-mono tabular-nums text-[#FFB84D] font-semibold">
             Overall: {mutationSummary.killed}/{mutationSummary.total_mutants} (
             {mutationSummary.mutation_score_pct.toFixed(2)}%)
           </span>
@@ -145,7 +156,7 @@ export function ValidationProofTab({
         <div className="overflow-x-auto mt-4">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
+              <tr className="border-b border-[#1F1F22] text-xs font-medium text-[#71717A]">
                 <th className="py-2.5 pr-4">Target Module</th>
                 <th className="py-2.5 px-4 text-right">Total</th>
                 <th className="py-2.5 px-4 text-right">Killed</th>
@@ -154,30 +165,30 @@ export function ValidationProofTab({
                 <th className="py-2.5 pl-4 text-right">Score</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-sm">
+            <tbody className="divide-y divide-[#1F1F22]/70 text-sm">
               {mutationSummary.per_file_summary.map((row) => (
-                <tr key={row.file_relpath} className="hover:bg-slate-50/70">
-                  <td className="py-3 pr-4 font-mono text-xs sm:text-sm font-medium text-slate-900">
+                <tr key={row.file_relpath} className="hover:bg-[#0D0D0F]">
+                  <td className="py-3 pr-4 font-mono text-xs sm:text-sm font-medium text-[#FAFAFA]">
                     {row.file_relpath}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700">
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-[#A1A1AA]">
                     {row.total}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums text-emerald-700 font-semibold">
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-[#00E599] font-semibold">
                     {row.killed}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-600">
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-[#A1A1AA]">
                     {row.survived}
                   </td>
                   <td className="py-3 px-4 w-48">
-                    <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                    <div className="h-2.5 w-full bg-[#18181B] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#0284C7] rounded-full"
+                        className="h-full bg-gradient-to-r from-[#FF6B00] to-[#FFB84D] rounded-full"
                         style={{ width: `${row.mutation_score_pct}%` }}
                       />
                     </div>
                   </td>
-                  <td className="py-3 pl-4 text-right font-mono tabular-nums font-bold text-slate-900">
+                  <td className="py-3 pl-4 text-right font-mono tabular-nums font-bold text-[#FAFAFA]">
                     {row.mutation_score_pct.toFixed(2)}%
                   </td>
                 </tr>
@@ -187,11 +198,12 @@ export function ValidationProofTab({
         </div>
 
         {survivedMutants.length > 0 && (
-          <div className="mt-5 pt-4 border-t border-slate-100">
+          <div className="mt-5 pt-4 border-t border-[#1F1F22]">
             <button
               type="button"
               onClick={() => setShowSurvived((v) => !v)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900"
+              aria-expanded={showSurvived}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FFB84D] hover:text-[#FFF3C4] transition-colors"
             >
               {showSurvived ? (
                 <ChevronDown className="w-4 h-4" />
@@ -205,26 +217,26 @@ export function ValidationProofTab({
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-slate-200 text-slate-500">
+                    <tr className="border-b border-[#1F1F22] text-[#71717A]">
                       <th className="py-2 pr-3">ID</th>
                       <th className="py-2 px-3">File &amp; Line</th>
                       <th className="py-2 px-3">Mutation</th>
                       <th className="py-2 pl-3">Source Line</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 font-mono">
+                  <tbody className="divide-y divide-[#1F1F22]/70 font-mono">
                     {survivedMutants.map((m) => (
                       <tr key={m.mutant_id}>
-                        <td className="py-2 pr-3 text-slate-700">
+                        <td className="py-2 pr-3 text-[#FAFAFA]">
                           {m.mutant_id}
                         </td>
-                        <td className="py-2 px-3 text-slate-600">
+                        <td className="py-2 px-3 text-[#A1A1AA]">
                           {m.file_relpath}:{m.lineno}
                         </td>
-                        <td className="py-2 px-3 text-amber-800">
+                        <td className="py-2 px-3 text-[#FFB84D]">
                           {m.original} → {m.mutated}
                         </td>
-                        <td className="py-2 pl-3 text-slate-700">
+                        <td className="py-2 pl-3 text-[#A1A1AA]">
                           {m.source_line}
                         </td>
                       </tr>
@@ -237,22 +249,21 @@ export function ValidationProofTab({
         )}
       </section>
 
-      {/* Two-Column Proof Split: Blind Audit Breakdown & Costume-Twin Consistency */}
+      {/* Two-Column Proof Split: Blind Audit & Costume-Twin / McNemar */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-        {/* Blind Shortcut Audit */}
-        <section className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between">
+        <section className="bg-[#09090B] border border-[#1F1F22] rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-[#FAFAFA]">
               Blind Text-Only Shortcut Audit
             </h2>
-            <p className="text-xs text-slate-500 mt-1">
-              Evaluated with <code className="font-mono">image_path=None</code>{" "}
-              to prove prompts cannot be solved via textual guessing or priors.
+            <p className="text-xs text-[#A1A1AA] mt-1">
+              Evaluated with <code className="font-mono text-[#FAFAFA]">image_path=None</code>{" "}
+              to confirm prompts cannot be solved via textual guessing or priors.
             </p>
 
             {report.blind_audit ? (
               <div className="mt-5 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-600 pb-3 border-b border-slate-100">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#71717A] pb-3 border-b border-[#1F1F22]">
                   <span>Model: {report.blind_audit.model_id}</span>
                   <span>
                     Parse Errors:{" "}
@@ -267,22 +278,22 @@ export function ValidationProofTab({
                   return (
                     <div key={taskType} className="space-y-1.5">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-medium text-slate-800">
+                        <span className="font-medium text-[#FAFAFA]">
                           {formatTaskTypeLabel(taskType)}
                         </span>
-                        <span className="font-mono tabular-nums font-semibold text-slate-900">
+                        <span className="font-mono tabular-nums font-semibold text-[#FAFAFA]">
                           {pct.toFixed(2)}%
                         </span>
                       </div>
-                      <div className="relative h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                      <div className="relative h-2.5 w-full bg-[#18181B] rounded-full overflow-hidden">
                         <div
                           className={`h-full rounded-full ${
-                            pct > 30 ? "bg-[#DC2626]" : "bg-emerald-600"
+                            pct > 30 ? "bg-[#FF2E54]" : "bg-[#00E599]"
                           }`}
                           style={{ width: `${Math.max(1.5, pct)}%` }}
                         />
                         <div
-                          className="absolute top-0 bottom-0 w-0.5 bg-[#DC2626]"
+                          className="absolute top-0 bottom-0 w-0.5 bg-[#FF2E54]"
                           style={{ left: "30%" }}
                           title="30% shortcut gate ceiling"
                         />
@@ -292,28 +303,27 @@ export function ValidationProofTab({
                 })}
               </div>
             ) : (
-              <p className="mt-5 text-sm text-slate-500">
+              <p className="mt-5 text-sm text-[#71717A]">
                 No blind audit summary present in report.json.
               </p>
             )}
           </div>
 
-          <p className="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 font-mono">
+          <p className="mt-6 pt-4 border-t border-[#1F1F22] text-xs text-[#71717A] font-mono">
             Crimson vertical marker indicates the 30.00% shortcut gate ceiling.
           </p>
         </section>
 
-        {/* Costume-Twin Consistency & Paired McNemar */}
-        <section className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between">
+        <section className="bg-[#09090B] border border-[#1F1F22] rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
-              Metamorphic Costume-Twin Consistency
+            <h2 className="text-base font-semibold text-[#FAFAFA]">
+              Metamorphic Costume-Twin &amp; McNemar Proof
             </h2>
-            <p className="text-xs text-slate-500 mt-1">
-              Percentage of matched{" "}
-              <code className="font-mono">clinical_light</code> vs{" "}
-              <code className="font-mono">icu_dark</code> twin pairs where each
-              VLM returned the exact same parsed answer despite visual restyling.
+            <p className="text-xs text-[#A1A1AA] mt-1">
+              Consistency across matched{" "}
+              <code className="font-mono text-[#FAFAFA]">clinical_light</code> vs{" "}
+              <code className="font-mono text-[#FAFAFA]">icu_dark</code> twin
+              pairs plus exact paired McNemar contingency.
             </p>
 
             <div className="mt-5 space-y-4">
@@ -323,20 +333,20 @@ export function ValidationProofTab({
                 return (
                   <div key={model.model_id} className="space-y-1.5">
                     <div className="flex items-baseline justify-between gap-2 text-xs">
-                      <span className="font-mono font-semibold text-slate-800">
+                      <span className="font-mono font-semibold text-[#FAFAFA]">
                         {formatShortModelId(model.model_id)}
                       </span>
-                      <span className="font-mono tabular-nums text-slate-900 font-semibold">
+                      <span className="font-mono tabular-nums text-[#FFB84D] font-semibold">
                         {twin.consistency_pct.toFixed(2)}%{" "}
-                        <span className="font-normal text-slate-500">
+                        <span className="font-normal text-[#71717A]">
                           ({twin.consistent_pairs}/{twin.total_pairs} · 95% CI [
                           {low.toFixed(1)}%, {high.toFixed(1)}%])
                         </span>
                       </span>
                     </div>
-                    <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                    <div className="h-2.5 w-full bg-[#18181B] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#0284C7] rounded-full"
+                        className="h-full bg-gradient-to-r from-[#FF6B00] to-[#FFB84D] rounded-full"
                         style={{ width: `${twin.consistency_pct}%` }}
                       />
                     </div>
@@ -346,16 +356,16 @@ export function ValidationProofTab({
             </div>
 
             {report.pairwise_mcnemar.length > 0 && (
-              <div className="mt-6 pt-5 border-t border-slate-100 space-y-3">
-                <h3 className="text-xs font-semibold text-slate-700">
+              <div className="mt-6 pt-5 border-t border-[#1F1F22] space-y-3">
+                <h3 className="text-xs font-semibold text-[#A1A1AA]">
                   Exact Paired McNemar Contingency
                 </h3>
                 {report.pairwise_mcnemar.map((pair) => (
                   <div
                     key={`${pair.model_a}-${pair.model_b}`}
-                    className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 text-xs font-mono tabular-nums space-y-1.5"
+                    className="bg-[#0D0D0F] border border-[#1F1F22] rounded-xl p-4 text-xs font-mono tabular-nums space-y-2"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-slate-900 font-semibold">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[#FAFAFA] font-semibold">
                       <span>
                         {formatShortModelId(pair.model_a)} vs{" "}
                         {formatShortModelId(pair.model_b)}
@@ -363,14 +373,14 @@ export function ValidationProofTab({
                       <span
                         className={
                           pair.significant_at_0_05
-                            ? "text-[#0284C7]"
-                            : "text-slate-600"
+                            ? "text-[#FF9500]"
+                            : "text-[#A1A1AA]"
                         }
                       >
                         p = {pair.p_value.toFixed(4)}
                       </span>
                     </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-slate-600">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[#A1A1AA]">
                       <span>Both OK: {pair.both_correct}</span>
                       <span>Only A: {pair.only_a_correct}</span>
                       <span>Only B: {pair.only_b_correct}</span>
