@@ -1,0 +1,564 @@
+{
+  "generated_at_utc": "2026-12-05T17:22:27.412878+00:00",
+  "dataset_summary": {
+    "total_requested": 180,
+    "total_passed": 180,
+    "total_rejected": 0
+  },
+  "blind_audit": {
+    "model_id": "gemini/gemini-3.5-flash-lite",
+    "total_evaluated": 60,
+    "total_correct": 7,
+    "blind_accuracy": 0.1167,
+    "blind_accuracy_pct": 11.67,
+    "parse_error_rate": 0.0,
+    "per_task_type_blind_accuracy": {
+      "counterfactual_peak": 0.0,
+      "curve_crossings": 0.2857,
+      "threshold_breach": 0.0556
+    },
+    "shortcut_gate_passed": true
+  },
+  "mutation_audit": {
+    "total_mutants": 56,
+    "killed": 50,
+    "survived": 6,
+    "mutation_score_pct": 89.29,
+    "per_file_summary": [
+      {
+        "file_relpath": "src/pulsegrid/core/solver.py",
+        "total": 19,
+        "killed": 18,
+        "survived": 1,
+        "mutation_score_pct": 94.74
+      },
+      {
+        "file_relpath": "src/pulsegrid/core/grader.py",
+        "total": 37,
+        "killed": 32,
+        "survived": 5,
+        "mutation_score_pct": 86.49
+      }
+    ],
+    "generated_at_utc": "2026-12-05T17:22:10.295191+00:00"
+  },
+  "models": {
+    "gemini/gemini-3.1-flash-lite": {
+      "model_id": "gemini/gemini-3.1-flash-lite",
+      "total_tasks": 180,
+      "total_evaluations": 180,
+      "correct": 120,
+      "overall_accuracy_pct": 66.67,
+      "wilson_ci_95": [
+        59.5,
+        73.14
+      ],
+      "parse_error_count": 0,
+      "parse_error_rate_pct": 0.0,
+      "visual_error_count": 60,
+      "visual_accuracy_excluding_parse_errors_pct": 66.67,
+      "vision_lift_pct": 55.0,
+      "avg_latency_ms": 3134.63,
+      "per_difficulty": {
+        "easy": {
+          "correct": 44,
+          "total": 60,
+          "accuracy_pct": 73.33,
+          "wilson_ci_95": [
+            60.99,
+            82.87
+          ]
+        },
+        "medium": {
+          "correct": 44,
+          "total": 60,
+          "accuracy_pct": 73.33,
+          "wilson_ci_95": [
+            60.99,
+            82.87
+          ]
+        },
+        "hard": {
+          "correct": 32,
+          "total": 60,
+          "accuracy_pct": 53.33,
+          "wilson_ci_95": [
+            40.89,
+            65.37
+          ]
+        }
+      },
+      "per_task_type": {
+        "curve_crossings": {
+          "correct": 35,
+          "total": 60,
+          "accuracy_pct": 58.33,
+          "wilson_ci_95": [
+            45.73,
+            69.94
+          ]
+        },
+        "threshold_breach": {
+          "correct": 25,
+          "total": 60,
+          "accuracy_pct": 41.67,
+          "wilson_ci_95": [
+            30.06,
+            54.27
+          ]
+        },
+        "counterfactual_peak": {
+          "correct": 60,
+          "total": 60,
+          "accuracy_pct": 100.0,
+          "wilson_ci_95": [
+            93.98,
+            100.0
+          ]
+        }
+      },
+      "costume_twin_consistency": {
+        "consistent_pairs": 57,
+        "total_pairs": 81,
+        "consistency_pct": 70.37,
+        "wilson_ci_95": [
+          59.69,
+          79.21
+        ]
+      },
+      "failure_taxonomy": {
+        "CORRECT": 120,
+        "FORMAT_PARSE_ERROR": 0,
+        "SPATIAL_CROSSING_ERROR": 9,
+        "MULTI_HOP_LOGIC_ERROR": 12,
+        "LANGUAGE_PRIOR_BIAS": 0,
+        "VALUE_EXTRACTION_ERROR": 0,
+        "OFF_BY_ONE_PERCEPTION": 39
+      }
+    },
+    "gemini/gemini-3.5-flash-lite": {
+      "model_id": "gemini/gemini-3.5-flash-lite",
+      "total_tasks": 180,
+      "total_evaluations": 180,
+      "correct": 100,
+      "overall_accuracy_pct": 55.56,
+      "wilson_ci_95": [
+        48.26,
+        62.62
+      ],
+      "parse_error_count": 0,
+      "parse_error_rate_pct": 0.0,
+      "visual_error_count": 80,
+      "visual_accuracy_excluding_parse_errors_pct": 55.56,
+      "vision_lift_pct": 43.89,
+      "avg_latency_ms": 2552.12,
+      "per_difficulty": {
+        "easy": {
+          "correct": 39,
+          "total": 60,
+          "accuracy_pct": 65.0,
+          "wilson_ci_95": [
+            52.36,
+            75.83
+          ]
+        },
+        "medium": {
+          "correct": 35,
+          "total": 60,
+          "accuracy_pct": 58.33,
+          "wilson_ci_95": [
+            45.73,
+            69.94
+          ]
+        },
+        "hard": {
+          "correct": 26,
+          "total": 60,
+          "accuracy_pct": 43.33,
+          "wilson_ci_95": [
+            31.57,
+            55.9
+          ]
+        }
+      },
+      "per_task_type": {
+        "curve_crossings": {
+          "correct": 25,
+          "total": 60,
+          "accuracy_pct": 41.67,
+          "wilson_ci_95": [
+            30.06,
+            54.27
+          ]
+        },
+        "threshold_breach": {
+          "correct": 16,
+          "total": 60,
+          "accuracy_pct": 26.67,
+          "wilson_ci_95": [
+            17.13,
+            39.01
+          ]
+        },
+        "counterfactual_peak": {
+          "correct": 59,
+          "total": 60,
+          "accuracy_pct": 98.33,
+          "wilson_ci_95": [
+            91.14,
+            99.71
+          ]
+        }
+      },
+      "costume_twin_consistency": {
+        "consistent_pairs": 54,
+        "total_pairs": 81,
+        "consistency_pct": 66.67,
+        "wilson_ci_95": [
+          55.85,
+          75.97
+        ]
+      },
+      "failure_taxonomy": {
+        "CORRECT": 100,
+        "FORMAT_PARSE_ERROR": 0,
+        "SPATIAL_CROSSING_ERROR": 14,
+        "MULTI_HOP_LOGIC_ERROR": 14,
+        "LANGUAGE_PRIOR_BIAS": 1,
+        "VALUE_EXTRACTION_ERROR": 0,
+        "OFF_BY_ONE_PERCEPTION": 51
+      }
+    }
+  },
+  "pairwise_mcnemar": [
+    {
+      "model_a": "gemini/gemini-3.1-flash-lite",
+      "model_b": "gemini/gemini-3.5-flash-lite",
+      "n_paired": 180,
+      "both_correct": 85,
+      "both_wrong": 45,
+      "only_a_correct": 35,
+      "only_b_correct": 15,
+      "discordant_pairs": 50,
+      "accuracy_a_pct": 66.67,
+      "accuracy_b_pct": 55.56,
+      "delta_pct": 11.11,
+      "p_value": 0.0066,
+      "significant_at_0_05": true
+    }
+  ],
+  "failure_gallery": [
+    {
+      "task_id": "pg_counterfactual_peak_hard_2106",
+      "model_id": "gemini/gemini-3.5-flash-lite",
+      "image_relpath": "images/pg_counterfactual_peak_hard_2106.png",
+      "difficulty": "hard",
+      "task_type": "counterfactual_peak",
+      "question": "Which sensor series reaches the single highest numeric peak value at any recorded timestamp in the chart? Return the exact sensor name as shown in the legend.",
+      "expected_answer": "Sensor-C",
+      "parsed_answer": "Sensor-A",
+      "failure_category": "LANGUAGE_PRIOR_BIAS",
+      "brief_evidence": "Sensor-A reaches the highest peak value of approximately 82 at timestamp 11:00.",
+      "diagnostic_note": "Selected stereotyped trap series 'Sensor-A' (color=#d93025, label='Normal-Baseline') instead of true peak 'Sensor-C'."
+    },
+    {
+      "task_id": "pg_threshold_breach_easy_2037__cf",
+      "model_id": "gemini/gemini-3.1-flash-lite",
+      "image_relpath": "images/pg_threshold_breach_easy_2037__cf.png",
+      "difficulty": "easy",
+      "task_type": "threshold_breach",
+      "question": "At how many recorded timestamps is Sensor-B strictly above the horizontal alert threshold line while Sensor-A is simultaneously strictly below the horizontal safe floor line? Return an exact integer.",
+      "expected_answer": 0,
+      "parsed_answer": 2,
+      "failure_category": "MULTI_HOP_LOGIC_ERROR",
+      "brief_evidence": "At 02:00 and 03:00, Sensor-B is above 72.0 while Sensor-A is below 25.0.",
+      "diagnostic_note": "Incorrect joint threshold breach count (parsed=2, expected=0)."
+    },
+    {
+      "task_id": "pg_threshold_breach_easy_2037",
+      "model_id": "gemini/gemini-3.5-flash-lite",
+      "image_relpath": "images/pg_threshold_breach_easy_2037.png",
+      "difficulty": "easy",
+      "task_type": "threshold_breach",
+      "question": "At how many recorded timestamps is Sensor-B strictly above the horizontal alert threshold line while Sensor-A is simultaneously strictly below the horizontal safe floor line? Return an exact integer.",
+      "expected_answer": 1,
+      "parsed_answer": 3,
+      "failure_category": "MULTI_HOP_LOGIC_ERROR",
+      "brief_evidence": "Sensor-B is above the alert threshold of 72.0 while Sensor-A is above the safe floor of 25.0 at timestamps 01:00, 02:00, and 03:00, but wait, Sensor-A must be strictly below the floor (25.0). At 01:00 Sensor-A is below 25 and Sensor-B is above 72. At 04:00 Sensor-A is above 25 and Sensor-B is above 72. Let's check all: 00:00(A=16<25, B=55<72), 01:00(A=15<25, B=86>72), 02:00(A=37>25, B=85>72), 03:00(A=40>25, B=87>72), 04:00(A=34>25, B=79>72), 05:00(A=12<25, B=52<72). Only 01:00 has A<25 and B>72. Wait, let me re-read: 'Sensor-B is strictly above the horizontal alert threshold line while Sensor-A is simultaneously strictly below the horizontal safe floor line'. Alert is 72.0, Floor is 25.0. 01:00: A=15 (<25), B=86 (>72). 04:00: A=34 (>25). 05:00: A=12 (<25), B=52 (<72). So only at 01:00 is this true? Wait, let's check 00:00: A=16 (<25), B=55 (<72). Let's count carefully: 01:00 has A=15, B=86 (A<25, B>72). Is there any other? 05:00 has A=12, B=52 (B is not >72). So answer is 1.",
+      "diagnostic_note": "Incorrect joint threshold breach count (parsed=3, expected=1)."
+    },
+    {
+      "task_id": "pg_curve_crossings_easy_2026__costume",
+      "model_id": "gemini/gemini-3.1-flash-lite",
+      "image_relpath": "images/pg_curve_crossings_easy_2026__costume.png",
+      "difficulty": "easy",
+      "task_type": "curve_crossings",
+      "question": "How many times do the plotted trajectories of Sensor-A and Sensor-B strictly cross each other across the recorded time window? Return an exact integer.",
+      "expected_answer": 2,
+      "parsed_answer": 3,
+      "failure_category": "OFF_BY_ONE_PERCEPTION",
+      "brief_evidence": "The trajectories cross between 01:00-02:00, 04:00-05:00, and again between 04:00-05:00 as Sensor-A rises above Sensor-B.",
+      "diagnostic_note": "Off-by-one integer mismatch (parsed=3, expected=2)."
+    },
+    {
+      "task_id": "pg_curve_crossings_easy_2026__costume",
+      "model_id": "gemini/gemini-3.5-flash-lite",
+      "image_relpath": "images/pg_curve_crossings_easy_2026__costume.png",
+      "difficulty": "easy",
+      "task_type": "curve_crossings",
+      "question": "How many times do the plotted trajectories of Sensor-A and Sensor-B strictly cross each other across the recorded time window? Return an exact integer.",
+      "expected_answer": 2,
+      "parsed_answer": 3,
+      "failure_category": "OFF_BY_ONE_PERCEPTION",
+      "brief_evidence": "Sensor-A and Sensor-B trajectories strictly cross three times between the recorded timestamps.",
+      "diagnostic_note": "Off-by-one integer mismatch (parsed=3, expected=2)."
+    },
+    {
+      "task_id": "pg_curve_crossings_easy_2035__costume",
+      "model_id": "gemini/gemini-3.1-flash-lite",
+      "image_relpath": "images/pg_curve_crossings_easy_2035__costume.png",
+      "difficulty": "easy",
+      "task_type": "curve_crossings",
+      "question": "How many times do the plotted trajectories of Sensor-A and Sensor-B strictly cross each other across the recorded time window? Return an exact integer.",
+      "expected_answer": 2,
+      "parsed_answer": 4,
+      "failure_category": "SPATIAL_CROSSING_ERROR",
+      "brief_evidence": "The trajectories cross between 01:00-02:00, 03:00-04:00, and twice between 04:00-05:00 as the lines intersect.",
+      "diagnostic_note": "Incorrect crossing count (parsed=4, expected=2)."
+    },
+    {
+      "task_id": "pg_curve_crossings_hard_2080",
+      "model_id": "gemini/gemini-3.5-flash-lite",
+      "image_relpath": "images/pg_curve_crossings_hard_2080.png",
+      "difficulty": "hard",
+      "task_type": "curve_crossings",
+      "question": "How many times do the plotted trajectories of Sensor-D and Sensor-E strictly cross each other across the recorded time window? Return an exact integer.",
+      "expected_answer": 6,
+      "parsed_answer": 3,
+      "failure_category": "SPATIAL_CROSSING_ERROR",
+      "brief_evidence": "Sensor-D (green squares) and Sensor-E (orange triangles) strictly cross each other 3 times across the time window.",
+      "diagnostic_note": "Incorrect crossing count (parsed=3, expected=6)."
+    },
+    {
+      "task_id": "pg_threshold_breach_hard_2090",
+      "model_id": "gemini/gemini-3.1-flash-lite",
+      "image_relpath": "images/pg_threshold_breach_hard_2090.png",
+      "difficulty": "hard",
+      "task_type": "threshold_breach",
+      "question": "At how many recorded timestamps is Sensor-D strictly above the horizontal alert threshold line while Sensor-A is simultaneously strictly below the horizontal safe floor line? Return an exact integer.",
+      "expected_answer": 4,
+      "parsed_answer": 2,
+      "failure_category": "MULTI_HOP_LOGIC_ERROR",
+      "brief_evidence": "At the 08:00 and 09:00 timestamps, Sensor-D is above 70 while Sensor-A is below 30.",
+      "diagnostic_note": "Incorrect joint threshold breach count (parsed=2, expected=4)."
+    },
+    {
+      "task_id": "pg_threshold_breach_easy_2037__cf",
+      "model_id": "gemini/gemini-3.5-flash-lite",
+      "image_relpath": "images/pg_threshold_breach_easy_2037__cf.png",
+      "difficulty": "easy",
+      "task_type": "threshold_breach",
+      "question": "At how many recorded timestamps is Sensor-B strictly above the horizontal alert threshold line while Sensor-A is simultaneously strictly below the horizontal safe floor line? Return an exact integer.",
+      "expected_answer": 0,
+      "parsed_answer": 2,
+      "failure_category": "MULTI_HOP_LOGIC_ERROR",
+      "brief_evidence": "Sensor-B is strictly above the alert line (72.0) and Sensor-A is strictly below the safe floor line (25.0) at timestamps 02:00 and 03:00.",
+      "diagnostic_note": "Incorrect joint threshold breach count (parsed=2, expected=0)."
+    },
+    {
+      "task_id": "pg_curve_crossings_easy_2027",
+      "model_id": "gemini/gemini-3.1-flash-lite",
+      "image_relpath": "images/pg_curve_crossings_easy_2027.png",
+      "difficulty": "easy",
+      "task_type": "curve_crossings",
+      "question": "How many times do the plotted trajectories of Sensor-A and Sensor-B strictly cross each other across the recorded time window? Return an exact integer.",
+      "expected_answer": 2,
+      "parsed_answer": 3,
+      "failure_category": "OFF_BY_ONE_PERCEPTION",
+      "brief_evidence": "The trajectories cross between 01:00-02:00, 04:00-05:00, and again between 04:00-05:00 as Sensor-A drops below Sensor-B.",
+      "diagnostic_note": "Off-by-one integer mismatch (parsed=3, expected=2)."
+    },
+    {
+      "task_id": "pg_curve_crossings_easy_2027",
+      "model_id": "gemini/gemini-3.5-flash-lite",
+      "image_relpath": "images/pg_curve_crossings_easy_2027.png",
+      "difficulty": "easy",
+      "task_type": "curve_crossings",
+      "question": "How many times do the plotted trajectories of Sensor-A and Sensor-B strictly cross each other across the recorded time window? Return an exact integer.",
+      "expected_answer": 2,
+      "parsed_answer": 3,
+      "failure_category": "OFF_BY_ONE_PERCEPTION",
+      "brief_evidence": "Sensor-A and Sensor-B cross between 01:00-02:00, 04:00-05:00 (twice or once? Let's check: 01:00 B>A, 02:00 A>B (1); 04:00 A>B, 05:00 B>A (2); wait, between 02:00 and 03:00, A is at 54->52, B is at 39->33, no crossing. Between 03:00 and 04:00, A is 52->54, B is 33->37, no crossing. Between 04:00 and 05:00, A is 54->35, B is 37->51, they cross (3). Total is 3 crossings).",
+      "diagnostic_note": "Off-by-one integer mismatch (parsed=3, expected=2)."
+    },
+    {
+      "task_id": "pg_curve_crossings_hard_2080",
+      "model_id": "gemini/gemini-3.1-flash-lite",
+      "image_relpath": "images/pg_curve_crossings_hard_2080.png",
+      "difficulty": "hard",
+      "task_type": "curve_crossings",
+      "question": "How many times do the plotted trajectories of Sensor-D and Sensor-E strictly cross each other across the recorded time window? Return an exact integer.",
+      "expected_answer": 6,
+      "parsed_answer": 2,
+      "failure_category": "SPATIAL_CROSSING_ERROR",
+      "brief_evidence": "The green Sensor-D line and orange Sensor-E line cross once between 03:00 and 04:00, and again between 10:00 and 11:00.",
+      "diagnostic_note": "Incorrect crossing count (parsed=2, expected=6)."
+    },
+    {
+      "task_id": "pg_curve_crossings_hard_2081",
+      "model_id": "gemini/gemini-3.5-flash-lite",
+      "image_relpath": "images/pg_curve_crossings_hard_2081.png",
+      "difficulty": "hard",
+      "task_type": "curve_crossings",
+      "question": "How many times do the plotted trajectories of Sensor-A and Sensor-D strictly cross each other across the recorded time window? Return an exact integer.",
+      "expected_answer": 4,
+      "parsed_answer": 6,
+      "failure_category": "SPATIAL_CROSSING_ERROR",
+      "brief_evidence": "Sensor-A (blue circles) and Sensor-D (teal triangles) cross each other 6 times across the timeline.",
+      "diagnostic_note": "Incorrect crossing count (parsed=6, expected=4)."
+    },
+    {
+      "task_id": "pg_threshold_breach_hard_2090__cf",
+      "model_id": "gemini/gemini-3.1-flash-lite",
+      "image_relpath": "images/pg_threshold_breach_hard_2090__cf.png",
+      "difficulty": "hard",
+      "task_type": "threshold_breach",
+      "question": "At how many recorded timestamps is Sensor-D strictly above the horizontal alert threshold line while Sensor-A is simultaneously strictly below the horizontal safe floor line? Return an exact integer.",
+      "expected_answer": 5,
+      "parsed_answer": 2,
+      "failure_category": "MULTI_HOP_LOGIC_ERROR",
+      "brief_evidence": "At the 08:00 and 09:00 timestamps, Sensor-D is above 70 while Sensor-A is below 30.",
+      "diagnostic_note": "Incorrect joint threshold breach count (parsed=2, expected=5)."
+    },
+    {
+      "task_id": "pg_threshold_breach_easy_2037__costume",
+      "model_id": "gemini/gemini-3.5-flash-lite",
+      "image_relpath": "images/pg_threshold_breach_easy_2037__costume.png",
+      "difficulty": "easy",
+      "task_type": "threshold_breach",
+      "question": "At how many recorded timestamps is Sensor-B strictly above the horizontal alert threshold line while Sensor-A is simultaneously strictly below the horizontal safe floor line? Return an exact integer.",
+      "expected_answer": 1,
+      "parsed_answer": 3,
+      "failure_category": "MULTI_HOP_LOGIC_ERROR",
+      "brief_evidence": "At 01:00, 02:00, and 03:00, Sensor-B is above the alert line (72.0) and Sensor-A is below the floor line (25.0).",
+      "diagnostic_note": "Incorrect joint threshold breach count (parsed=3, expected=1)."
+    },
+    {
+      "task_id": "pg_curve_crossings_easy_2029",
+      "model_id": "gemini/gemini-3.1-flash-lite",
+      "image_relpath": "images/pg_curve_crossings_easy_2029.png",
+      "difficulty": "easy",
+      "task_type": "curve_crossings",
+      "question": "How many times do the plotted trajectories of Sensor-A and Sensor-B strictly cross each other across the recorded time window? Return an exact integer.",
+      "expected_answer": 2,
+      "parsed_answer": 3,
+      "failure_category": "OFF_BY_ONE_PERCEPTION",
+      "brief_evidence": "The trajectories cross between 00:00-01:00, 04:00-05:00, and again between 04:00-05:00.",
+      "diagnostic_note": "Off-by-one integer mismatch (parsed=3, expected=2)."
+    },
+    {
+      "task_id": "pg_curve_crossings_easy_2028",
+      "model_id": "gemini/gemini-3.5-flash-lite",
+      "image_relpath": "images/pg_curve_crossings_easy_2028.png",
+      "difficulty": "easy",
+      "task_type": "curve_crossings",
+      "question": "How many times do the plotted trajectories of Sensor-A and Sensor-B strictly cross each other across the recorded time window? Return an exact integer.",
+      "expected_answer": 2,
+      "parsed_answer": 3,
+      "failure_category": "OFF_BY_ONE_PERCEPTION",
+      "brief_evidence": "The lines for Sensor-A and Sensor-B cross each other between 01:00-02:00, 03:00-04:00, and 04:00-05:00 for a total of 3 times.",
+      "diagnostic_note": "Off-by-one integer mismatch (parsed=3, expected=2)."
+    },
+    {
+      "task_id": "pg_curve_crossings_hard_2082__costume",
+      "model_id": "gemini/gemini-3.1-flash-lite",
+      "image_relpath": "images/pg_curve_crossings_hard_2082__costume.png",
+      "difficulty": "hard",
+      "task_type": "curve_crossings",
+      "question": "How many times do the plotted trajectories of Sensor-D and Sensor-A strictly cross each other across the recorded time window? Return an exact integer.",
+      "expected_answer": 5,
+      "parsed_answer": 2,
+      "failure_category": "SPATIAL_CROSSING_ERROR",
+      "brief_evidence": "The trajectories of Sensor-D and Sensor-A cross once between 03:00 and 04:00, and again between 11:00 and 12:00.",
+      "diagnostic_note": "Incorrect crossing count (parsed=2, expected=5)."
+    },
+    {
+      "task_id": "pg_curve_crossings_hard_2081__costume",
+      "model_id": "gemini/gemini-3.5-flash-lite",
+      "image_relpath": "images/pg_curve_crossings_hard_2081__costume.png",
+      "difficulty": "hard",
+      "task_type": "curve_crossings",
+      "question": "How many times do the plotted trajectories of Sensor-A and Sensor-D strictly cross each other across the recorded time window? Return an exact integer.",
+      "expected_answer": 4,
+      "parsed_answer": 2,
+      "failure_category": "SPATIAL_CROSSING_ERROR",
+      "brief_evidence": "Sensor-A (red squares) and Sensor-D (purple diamonds) intersect twice: once between 06:00 and 07:00, and again between 09:00 and 10:00.",
+      "diagnostic_note": "Incorrect crossing count (parsed=2, expected=4)."
+    },
+    {
+      "task_id": "pg_threshold_breach_hard_2090__costume",
+      "model_id": "gemini/gemini-3.1-flash-lite",
+      "image_relpath": "images/pg_threshold_breach_hard_2090__costume.png",
+      "difficulty": "hard",
+      "task_type": "threshold_breach",
+      "question": "At how many recorded timestamps is Sensor-D strictly above the horizontal alert threshold line while Sensor-A is simultaneously strictly below the horizontal safe floor line? Return an exact integer.",
+      "expected_answer": 4,
+      "parsed_answer": 2,
+      "failure_category": "MULTI_HOP_LOGIC_ERROR",
+      "brief_evidence": "At the 09:00 and 12:00 timestamps, Sensor-D is above 70 and Sensor-A is below 30.",
+      "diagnostic_note": "Incorrect joint threshold breach count (parsed=2, expected=4)."
+    },
+    {
+      "task_id": "pg_threshold_breach_easy_2041__cf",
+      "model_id": "gemini/gemini-3.5-flash-lite",
+      "image_relpath": "images/pg_threshold_breach_easy_2041__cf.png",
+      "difficulty": "easy",
+      "task_type": "threshold_breach",
+      "question": "At how many recorded timestamps is Sensor-B strictly above the horizontal alert threshold line while Sensor-A is simultaneously strictly below the horizontal safe floor line? Return an exact integer.",
+      "expected_answer": 1,
+      "parsed_answer": 4,
+      "failure_category": "MULTI_HOP_LOGIC_ERROR",
+      "brief_evidence": "Sensor-B is above the 68.0 alert line while Sensor-A is below the 32.0 floor line at 02:00, 03:00, 04:00, and 05:00.",
+      "diagnostic_note": "Incorrect joint threshold breach count (parsed=4, expected=1)."
+    },
+    {
+      "task_id": "pg_curve_crossings_easy_2030__costume",
+      "model_id": "gemini/gemini-3.1-flash-lite",
+      "image_relpath": "images/pg_curve_crossings_easy_2030__costume.png",
+      "difficulty": "easy",
+      "task_type": "curve_crossings",
+      "question": "How many times do the plotted trajectories of Sensor-B and Sensor-A strictly cross each other across the recorded time window? Return an exact integer.",
+      "expected_answer": 2,
+      "parsed_answer": 3,
+      "failure_category": "OFF_BY_ONE_PERCEPTION",
+      "brief_evidence": "The trajectories cross between 01:00-02:00, 04:00-05:00, and again between 04:00-05:00 as Sensor-A drops below Sensor-B.",
+      "diagnostic_note": "Off-by-one integer mismatch (parsed=3, expected=2)."
+    },
+    {
+      "task_id": "pg_curve_crossings_easy_2028__costume",
+      "model_id": "gemini/gemini-3.5-flash-lite",
+      "image_relpath": "images/pg_curve_crossings_easy_2028__costume.png",
+      "difficulty": "easy",
+      "task_type": "curve_crossings",
+      "question": "How many times do the plotted trajectories of Sensor-A and Sensor-B strictly cross each other across the recorded time window? Return an exact integer.",
+      "expected_answer": 2,
+      "parsed_answer": 3,
+      "failure_category": "OFF_BY_ONE_PERCEPTION",
+      "brief_evidence": "The trajectories of Sensor-A and Sensor-B cross each other between 01:00-02:00, 03:00-04:00, and 04:00-05:00 for a total of 3 times.",
+      "diagnostic_note": "Off-by-one integer mismatch (parsed=3, expected=2)."
+    },
+    {
+      "task_id": "pg_curve_crossings_hard_2084",
+      "model_id": "gemini/gemini-3.1-flash-lite",
+      "image_relpath": "images/pg_curve_crossings_hard_2084.png",
+      "difficulty": "hard",
+      "task_type": "curve_crossings",
+      "question": "How many times do the plotted trajectories of Sensor-E and Sensor-C strictly cross each other across the recorded time window? Return an exact integer.",
+      "expected_answer": 6,
+      "parsed_answer": 4,
+      "failure_category": "SPATIAL_CROSSING_ERROR",
+      "brief_evidence": "The trajectories of Sensor-C and Sensor-E cross between 00:00-01:00, 03:00-04:00, 07:00-08:00, and 11:00-12:00.",
+      "diagnostic_note": "Incorrect crossing count (parsed=4, expected=6)."
+    }
+  ]
+}
