@@ -16,7 +16,7 @@ let cachedClient: SupabaseClient | null = null;
  * or null when unconfigured so all public judge routes work without crashing.
  */
 export function getSupabaseClient(): SupabaseClient | null {
-  if (!isSupabaseConfigured) {
+  if (!isSupabaseConfigured || typeof window === "undefined") {
     return null;
   }
   if (!cachedClient) {

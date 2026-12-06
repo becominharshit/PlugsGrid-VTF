@@ -40,9 +40,7 @@ export default function PrivacyPage() {
             used exclusively to persist your private saved seeds and RLVR export
             logs on <code className="font-mono text-[#FAFAFA]">/workspace</code>.
             Every database row in{" "}
-            <code className="font-mono text-[#FAFAFA]">
-              pulsegrid_saved_runs
-            </code>{" "}
+            <code className="font-mono text-[#FAFAFA]">saved_seeds</code>{" "}
             is protected by PostgreSQL Row-Level Security policies enforcing{" "}
             <code className="font-mono text-[#FFB84D]">
               auth.uid() = user_id

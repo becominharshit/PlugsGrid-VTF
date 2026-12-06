@@ -197,17 +197,23 @@ export function LiveSeedStudioTab({
 
     setSavingRun(true);
     setSaveMessage(null);
-    const parsedSeed = Number.parseInt(seedText, 10);
+    const ws = result.world_state as Record<string, unknown>;
+    const rawWsSeed = typeof ws.seed === "number" ? ws.seed : Number.parseInt(seedText, 10);
     const safeSeed =
-      Number.isFinite(parsedSeed) && parsedSeed >= 0
-        ? Math.min(999_999_999, parsedSeed)
+      Number.isFinite(rawWsSeed) && rawWsSeed >= 0
+        ? Math.min(999_999_999, Math.trunc(rawWsSeed))
         : 2026;
+    const savedDifficulty =
+      typeof ws.difficulty === "string" ? ws.difficulty : difficulty;
+    const savedTaskType =
+      typeof ws.task_type === "string" ? ws.task_type : taskType;
+    const savedTheme = typeof ws.theme === "string" ? ws.theme : theme;
 
     const { error: insertErr } = await insertSavedSeed(user.id, {
       seed: safeSeed,
-      difficulty,
-      task_type: taskType,
-      theme,
+      difficulty: savedDifficulty,
+      task_type: savedTaskType,
+      theme: savedTheme,
       image_sha256: result.image_sha256,
       question: result.question,
       exact_answer: String(result.ground_truth.exact_answer),

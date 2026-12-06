@@ -37,6 +37,7 @@ function StudioInner() {
 
   return (
     <LiveSeedStudioTab
+      key={`${initialSeed}-${initialTaskType}-${initialDifficulty}-${initialTheme}`}
       initialSeed={initialSeed}
       initialTaskType={initialTaskType}
       initialDifficulty={initialDifficulty}

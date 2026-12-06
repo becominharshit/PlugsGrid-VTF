@@ -2,6 +2,8 @@
 
 import type { BenchmarkReport } from "../types/report";
 
+const LEGEND_SUFFIX_RE = /\s*(?:\([^)]*\)|:.*)\s*$/;
+
 export interface RlvrJsonlRecord {
   schema_version: "pulsegrid-rlvr-v1";
   task_id: string;
@@ -98,13 +100,14 @@ export function gradeHumanGuess(
     };
   }
 
-  const normalizedGuess = trimmed.toLowerCase();
+  const cleanedGuess = trimmed.replace(LEGEND_SUFFIX_RE, "").trim();
+  const normalizedGuess = cleanedGuess.toLowerCase();
   const normalizedExpected = String(expectedAnswer).trim().toLowerCase();
   if (normalizedGuess === normalizedExpected) {
     return {
       isCorrect: true,
       category: "EXACT_MATCH",
-      normalizedGuess: trimmed,
+      normalizedGuess: String(expectedAnswer),
       message: `Exact match (${String(expectedAnswer)}). You resisted visual prior traps.`,
     };
   }

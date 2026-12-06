@@ -4,7 +4,7 @@ import {
   buildRlvrJsonlFromReport,
   buildRlvrRecordsFromReport,
   gradeHumanGuess,
-} from "./rlvr-export";
+} from "./rlvr-export.ts";
 import type { BenchmarkReport } from "../types/report";
 
 const SAMPLE_REPORT: BenchmarkReport = {
@@ -69,4 +69,23 @@ test("gradeHumanGuess distinguishes exact match, off-by-one, empty, and string p
   const strMatch = gradeHumanGuess(" sensor-c ", "Sensor-C", "str");
   assert.equal(strMatch.isCorrect, true);
   assert.equal(strMatch.category, "EXACT_MATCH");
+  assert.equal(strMatch.normalizedGuess, "Sensor-C");
+
+  const legendParenMatch = gradeHumanGuess(
+    "Sensor-C (Nominal-Steady)",
+    "Sensor-C",
+    "str"
+  );
+  assert.equal(legendParenMatch.isCorrect, true);
+  assert.equal(legendParenMatch.category, "EXACT_MATCH");
+  assert.equal(legendParenMatch.normalizedGuess, "Sensor-C");
+
+  const legendColonMatch = gradeHumanGuess(
+    "Sensor-C: Nominal-Steady",
+    "Sensor-C",
+    "str"
+  );
+  assert.equal(legendColonMatch.isCorrect, true);
+  assert.equal(legendColonMatch.category, "EXACT_MATCH");
+  assert.equal(legendColonMatch.normalizedGuess, "Sensor-C");
 });

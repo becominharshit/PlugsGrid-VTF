@@ -114,10 +114,12 @@ def extract_client_ip(request: Request) -> str:
 
 
 ALLOWED_ORIGINS: list[str] = parse_allowed_origins(os.environ.get("ALLOWED_ORIGINS"))
+_RENDER_LOCK = Lock()
 generate_rate_limiter = SlidingWindowRateLimiter(
     max_requests=GENERATE_RATE_LIMIT_MAX_REQUESTS,
     window_seconds=GENERATE_RATE_LIMIT_WINDOW_SECONDS,
 )
+_RENDER_LOCK = Lock()
 
 app = FastAPI(
     title="PulseGrid VTF API",
@@ -204,7 +206,8 @@ def generate_live_task(
         task_type=payload.task_type,
     )
     task_record = build_task_record(world_state)
-    render_output = render_world_state(world_state)
+    with _RENDER_LOCK:
+        render_output = render_world_state(world_state)
 
     png_base64 = base64.b64encode(render_output.png_bytes).decode("ascii")
     return {
